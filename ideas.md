@@ -292,7 +292,7 @@ Coverage only shows that a line runs, not that a test would notice a mistake. So
 | Notebook widget | 16 | 7 of 16 |
 | Qt widget | 44 | 61 % |
 | **Python together** | **500** | **79 %** |
-
+| **C++ bindings** | **117** | **85 %** |
 
 The 103 unnoticed Python mistakes: 33 in plots, 26 in widgets, 4 in table layout, 17 without any effect, and 23 that are real gaps.
 
@@ -317,7 +317,7 @@ The 103 unnoticed Python mistakes: 33 in plots, 26 in widgets, 4 in table layout
 2. A gradient with NaN must give a warning or an error ([`fcn.cpp:168`](https://github.com/scikit-hep/iminuit/blob/3535e3e1273c7f00b92d8748f7a7923c01253a64/src/fcn.cpp#L168)).
 3. `g2` for functions that take one array ([`fcn.cpp:103`](https://github.com/scikit-hep/iminuit/blob/3535e3e1273c7f00b92d8748f7a7923c01253a64/src/fcn.cpp#L103)).
 4. `hesse` reaching its call limit.
-
+5. Pickling must keep every field. The call counters, `throw_nan`, the precision and three settings of `MnStrategy` can get lost without a failing test ([`fcn.cpp:220`](https://github.com/scikit-hep/iminuit/blob/3535e3e1273c7f00b92d8748f7a7923c01253a64/src/fcn.cpp#L220), [`strategy.cpp:69`](https://github.com/scikit-hep/iminuit/blob/3535e3e1273c7f00b92d8748f7a7923c01253a64/src/strategy.cpp#L69), [`usertransformation.cpp:90`](https://github.com/scikit-hep/iminuit/blob/3535e3e1273c7f00b92d8748f7a7923c01253a64/src/usertransformation.cpp#L90)).
 
 A separate C++ test suite is not needed. All C++ code is reached from Python, and Minuit2 has its own tests upstream.
 
