@@ -35,9 +35,9 @@ Sizes are estimates of added plus removed lines, with tests. Inside a block the 
 | 9 | Small fixes in `cost.py` and `hesse()` | 60 | no | [#1192](https://github.com/scikit-hep/iminuit/issues/1192): 19, 32, 78 |
 | | **Developer setup** | | | |
 | 10 | Contributor guide: submodule, uv first, nox without installation | 80 | commands | |
-| 11 | VS Code and clangd find all headers | 15 | yes | |
+| 11 | VS Code and clangd find all headers (branch `editor-headers`) | 22 | clangd | |
 | 12 | Coverage settings move to `pyproject.toml` | 20 | no | |
-| 13 | `test.yml` without `setup-python`, no mold | 10 | partly | |
+| 13 | No `setup-python` and no mold in `test.yml`, `coverage.yml`, `docs.yml` (branch `ci-drop-mold`) | 24 | on macOS | |
 | 14 | iOS: drop the Intel job and the settings without effect | 15 | no | |
 | | **Clean-up** | | | |
 | 15 | Delete `RConfigure.h` and `doc/root_version.py` (after [#1215](https://github.com/scikit-hep/iminuit/issues/1215)) | 30 | yes | |
@@ -247,23 +247,15 @@ Also fix in the same page:
 
 The editor reads include paths from `compile_commands.json`. pybind11 lives in the temporary build environment, which is deleted after the build, so the path in that file leads nowhere.
 
-**Fix: build in the normal environment** (tested: all include paths exist, clangd reports no errors in `fcn.cpp`, `fcn.hpp` and `minuitparameter.cpp`; not tried inside VS Code itself):
+**Fix: keep a copy of the headers** (branch [`editor-headers`](https://github.com/cdeil/iminuit/tree/editor-headers)). Editable builds (`uv sync`, `pip install -e .`) copy the pybind11 headers into the build folder and write `build/compile_commands.json`. clangd finds this file by itself. The C/C++ extension of VS Code needs one line in `.vscode/settings.json`:
 
-```toml
-[dependency-groups]
-build = ["scikit-build-core>=0.11", "pybind11>=3.0"]
-dev = [{ include-group = "build" }, { include-group = "test" }, { include-group = "doc" }]
-
-[tool.scikit-build]
-cmake.define.CMAKE_EXPORT_COMPILE_COMMANDS = true
-
-[tool.uv]
-no-build-isolation-package = ["iminuit"]
+```json
+{"C_Cpp.default.compileCommands": "${workspaceFolder}/build/compile_commands.json"}
 ```
 
-`uv sync` in an empty folder still works in one step. scikit-build-core documents this setup under
-[debugging](https://scikit-build-core.readthedocs.io/en/latest/guide/debugging.html).
-In VS Code, set `C_Cpp.default.compileCommands` to `${workspaceFolder}/build/<wheel tag>/compile_commands.json`, for example `build/cp314-cp314-macosx_27_0_arm64/…`.
+Tested on macOS: clangd finds all headers in every file in `src`. `uv pip install .`, `uv build` and `pip install -e .` still work.
+
+**Correction:** this page first suggested `no-build-isolation-package = ["iminuit"]` for uv. Don't use it: `uv pip install .` in a new environment and `uv build` then fail, because scikit-build-core is missing. Both are used in CI.
 
 There is no better way to declare the headers: `find_package(pybind11)` and `target_link_libraries(… Minuit2::Minuit2)` from [#1215](https://github.com/scikit-hep/iminuit/issues/1215) are the current CMake style.
 
