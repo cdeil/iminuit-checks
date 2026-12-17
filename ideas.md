@@ -24,7 +24,7 @@ Sizes are estimates of added plus removed lines, with tests. Inside a block the 
 | # | Pull request | Lines | Tested | Closes |
 |---|---|---:|---|---|
 | | **Fixes** | | | |
-| 1 | `hesse`, `minos` and `mncontour` respect `precision` | 30 | yes | |
+| 1 | `hesse()` uses `precision` (branch `hesse-precision`) | 19 | yes | |
 | 2 | Contour levels from the standard library, correct beyond 8 sigma | 50 | formula | |
 | 3 | Limits from annotations given as strings | 30 | no | |
 | 4 | Later: clear errors for the 6 asserts that users can hit | 90 | no | [#1192](https://github.com/scikit-hep/iminuit/issues/1192): 37, 40 |
@@ -40,7 +40,7 @@ Sizes are estimates of added plus removed lines, with tests. Inside a block the 
 | 13 | No `setup-python` and no mold in all workflows (branch `ci-drop-mold`) | 38 | on macOS | |
 | 14 | iOS: drop the Intel job and the settings without effect | 15 | no | |
 | | **Clean-up** | | | |
-| 15 | Delete `RConfigure.h` and `doc/root_version.py` (after [#1215](https://github.com/scikit-hep/iminuit/issues/1215)) | 30 | yes | |
+| 15 | Delete `RConfigure.h` and `doc/root_version.py` (branch `remove-root-leftovers`) | 30 | yes | |
 | 16 | Drop code for old versions of matplotlib, SciPy and ipywidgets | 70 | partly | |
 | 17 | Pickling without memory tricks, in two parts | 2 × 95 | yes | |
 | 18 | Remove the old API, in three parts | 3 × 90 | no | [#1192](https://github.com/scikit-hep/iminuit/issues/1192): 28, 29, 81 |
@@ -67,7 +67,7 @@ Sizes are estimates of added plus removed lines, with tests. Inside a block the 
 | Problem | Details | Fix |
 |---|---|---|
 | **`UnbinnedNLL` is 5–6 times slower than in 2022** for large samples | [Benchmarks](benchmarks.md#unbinned-fits-became-slower) | [#1175](https://github.com/scikit-hep/iminuit/pull/1175) |
-| **`Minuit.precision` is ignored by `hesse()`, `minos()` and `mncontour()`** | Only `migrad`, `simplex` and `scipy` use it. With a cost function in single precision, `hesse()` alone reports errors of 0.0103 instead of 0.0199, marked as valid. Setting `precision` changes nothing. MINOS and contours were right in this example | 12 lines, tested: `hesse()` then gives 0.0199 |
+| **`Minuit.precision` is ignored by `hesse()` without a fit before** | With a cost function in single precision, `hesse()` alone gives wrong errors, marked as valid, and setting `precision` changes nothing. In 300 random line fits the errors were off by 44 % in the median. After `migrad()` they are right. MINOS and contours do not use `precision` either, but were accurate in this test | Branch `hesse-precision`: errors right to 0.01 % |
 | **Contours with `cl=8` or more are wrong** | [`minuit.py:2844`](https://github.com/scikit-hep/iminuit/blob/3535e3e1273c7f00b92d8748f7a7923c01253a64/src/iminuit/minuit.py#L2844) turns `cl` into a probability first. That rounds to 1 for large values. 8 sigma gives 68.678 instead of 68.641, 9 sigma gives infinity, and no contour | Pull request 2 |
 | **Limits in string annotations get lost** | With `from __future__ import annotations`, a parameter declared with an own alias such as `Positive = Annotated[float, Gt(0)]` has no limits, without a warning ([`util.py:1449`](https://github.com/scikit-hep/iminuit/blob/3535e3e1273c7f00b92d8748f7a7923c01253a64/src/iminuit/util.py#L1449)) | `inspect.signature(..., eval_str=True)`, and the current way if that fails |
 | **Published wheels are tested only with NumPy** | All tests with SciPy, matplotlib and numba are skipped. iOS wheels are not tested at all | [Release and CI](#release-and-ci) |
@@ -290,7 +290,7 @@ The 103 unnoticed Python mistakes: 33 in plots, 26 in widgets, 4 in table layout
 
 1. **Fits in several threads.** `_core` promises to work without the global lock, and wheels for free-threaded Python are published, but no test runs two fits at the same time. [checks/threads.py](checks/threads.py) does, and everything is correct. It can become a test.
 2. **`Minuit.scipy`:** which method is chosen with limits, the call limit for L-BFGS-B, and that the Hessian returned by methods such as `trust-exact` is used.
-3. **`precision`** in `hesse`, `minos` and `mncontour`, see [the problem above](#problems-found-in-this-review).
+3. **`precision`** in `hesse`, see [the problem above](#problems-found-in-this-review).
 4. **`Minuit(hessian=…)` and `Minuit(g2=…)`** with `True`, `False` or an object of the wrong type ([`minuit.py:710`](https://github.com/scikit-hep/iminuit/blob/3535e3e1273c7f00b92d8748f7a7923c01253a64/src/iminuit/minuit.py#L710) and the lines below).
 5. **Copying a `Minuit` object before the first fit**, and pickling states with covariance and `g2`.
 6. **`ExtendedUnbinnedNLL(log=True).pdf`:** dividing instead of multiplying by the norm goes unnoticed.
