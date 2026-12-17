@@ -17,7 +17,7 @@ These are working notes, not an official document of the project. Nothing in her
 - **Finish [#1175](https://github.com/scikit-hep/iminuit/pull/1175) before the release.** `UnbinnedNLL` fits with many points are 5–6 times slower than in 2022, and this pull request fixes it.
 - **12 of 17 issues can be closed soon**, most by merging something or with a short answer.
 - **The release is already automatic.** It starts when `main` is moved forward to `develop`; there is no button and no manual tag.
-- **The core is well tested**: 79 % of 500 mistakes put in on purpose were noticed. Plots, widgets, threads and the published wheels are the weak spots.
+- **The core is well tested**: of the mistakes put in on purpose, the tests noticed 79 % in Python and 85 % in C++. Plots, widgets, threads and the published wheels are the weak spots.
 
 ## Decisions needed
 
