@@ -13,7 +13,7 @@ These are working notes, not an official document of the project. Nothing in her
 
 ## In short
 
-- **17 pull requests are open, 11 of them from contributors.** 8 were merged on 2026-12-17. What each one waits for: [overview](overview.md#from-contributors).
+- **16 pull requests are open, 11 of them from contributors.** 9 were merged on 2026-12-17. What each one waits for: [overview](overview.md#from-contributors).
 - **Finish [#1175](https://github.com/scikit-hep/iminuit/pull/1175) before the release.** `UnbinnedNLL` fits with many points are 5–6 times slower than in 2022, and this pull request fixes it.
 - **12 of 17 issues can be closed soon**, most by merging something or with a short answer.
 - **The release is already automatic.** It starts when `main` is moved forward to `develop`; there is no button and no manual tag.

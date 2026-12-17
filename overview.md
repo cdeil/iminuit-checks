@@ -1,13 +1,13 @@
 # Open pull requests and issues
 
-State of 2026-12-17, 17:00 CET, against `develop` at [`6c2889a`](https://github.com/scikit-hep/iminuit/commit/6c2889a3a6a39df09a2ff62f6f8a2c2c31172221).
+State of 2026-12-17, 17:00 CET, against `develop` at [`7bcfdfe`](https://github.com/scikit-hep/iminuit/commit/7bcfdfe30b84c3e8dd942f722bb955be6bb1df87).
 
 How this was checked: the candidates were merged into one scratch copy of `develop` with the new Minuit2 6.42. That gave no conflicts,
 884 passing tests (macOS, Python 3.14) and no ruff or mypy errors. Each one also passes alone. All changes by contributors were read.
 
-## Pull requests: 17 open
+## Pull requests: 16 open
 
-Merged on 2026-12-17: [#1240](https://github.com/scikit-hep/iminuit/pull/1240), [#1268](https://github.com/scikit-hep/iminuit/pull/1268), [#1215](https://github.com/scikit-hep/iminuit/pull/1215), [#1254](https://github.com/scikit-hep/iminuit/pull/1254), [#1265](https://github.com/scikit-hep/iminuit/pull/1265), [#1259](https://github.com/scikit-hep/iminuit/pull/1259), [#1258](https://github.com/scikit-hep/iminuit/pull/1258), [#1223](https://github.com/scikit-hep/iminuit/pull/1223).
+Merged on 2026-12-17: [#1240](https://github.com/scikit-hep/iminuit/pull/1240), [#1268](https://github.com/scikit-hep/iminuit/pull/1268), [#1215](https://github.com/scikit-hep/iminuit/pull/1215), [#1254](https://github.com/scikit-hep/iminuit/pull/1254), [#1265](https://github.com/scikit-hep/iminuit/pull/1265), [#1259](https://github.com/scikit-hep/iminuit/pull/1259), [#1258](https://github.com/scikit-hep/iminuit/pull/1258), [#1223](https://github.com/scikit-hep/iminuit/pull/1223), [#1262](https://github.com/scikit-hep/iminuit/pull/1262).
 
 ### From contributors
 
@@ -30,7 +30,6 @@ Merged on 2026-12-17: [#1240](https://github.com/scikit-hep/iminuit/pull/1240), 
 | PR | Lines | What it does | State |
 |---|---|---|---|
 | [#1261](https://github.com/scikit-hep/iminuit/pull/1261) | +15 −33 | Python 3.11 or newer | One positive comment. CI is running again after an update |
-| [#1262](https://github.com/scikit-hep/iminuit/pull/1262) | +35 −7 | `minimize(disp=…)` no longer changes the print level for later fits | No review yet |
 | [#1264](https://github.com/scikit-hep/iminuit/pull/1264) | +93 −28 | `py.typed` and corrected public type hints | Question about `UserBound` answered |
 | [#1266](https://github.com/scikit-hep/iminuit/pull/1266) | +0 −67 | Removes unused code | Keeps all asserts in use now, see below |
 | [#1263](https://github.com/scikit-hep/iminuit/pull/1263) | +29 −42 | More ruff rules | Open comment: one line became two in `_repr_html.py` |
