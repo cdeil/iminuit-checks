@@ -35,9 +35,9 @@ Sizes are estimates of added plus removed lines, with tests. Inside a block the 
 | 9 | Small fixes in `cost.py` and `hesse()` | 60 | no | [#1192](https://github.com/scikit-hep/iminuit/issues/1192): 19, 32, 78 |
 | | **Developer setup** | | | |
 | 10 | Contributor guide: submodule, uv first, nox without installation | 80 | commands | |
-| 11 | VS Code and clangd find all headers (branch `editor-headers`) | 22 | clangd | |
+| 11 | VS Code and clangd find all headers (branch `editor-headers`) | 25 | yes | |
 | 12 | Coverage settings move to `pyproject.toml` | 20 | no | |
-| 13 | No `setup-python` and no mold in `test.yml`, `coverage.yml`, `docs.yml` (branch `ci-drop-mold`) | 24 | on macOS | |
+| 13 | No `setup-python` and no mold in all workflows (branch `ci-drop-mold`) | 38 | on macOS | |
 | 14 | iOS: drop the Intel job and the settings without effect | 15 | no | |
 | | **Clean-up** | | | |
 | 15 | Delete `RConfigure.h` and `doc/root_version.py` (after [#1215](https://github.com/scikit-hep/iminuit/issues/1215)) | 30 | yes | |
@@ -247,13 +247,9 @@ Also fix in the same page:
 
 The editor reads include paths from `compile_commands.json`. pybind11 lives in the temporary build environment, which is deleted after the build, so the path in that file leads nowhere.
 
-**Fix: keep a copy of the headers** (branch [`editor-headers`](https://github.com/cdeil/iminuit/tree/editor-headers)). Editable builds (`uv sync`, `pip install -e .`) copy the pybind11 headers into the build folder and write `build/compile_commands.json`. clangd finds this file by itself. The C/C++ extension of VS Code needs one line in `.vscode/settings.json`:
+**Fix: keep a copy of the headers** (branch [`editor-headers`](https://github.com/cdeil/iminuit/tree/editor-headers)). Editable builds (`uv sync`, `pip install -e .`) copy the pybind11 headers into the build folder and write `build/compile_commands.json`. clangd finds this file by itself. For VS Code, the branch adds `.vscode/settings.json`, so that it works for every contributor.
 
-```json
-{"C_Cpp.default.compileCommands": "${workspaceFolder}/build/compile_commands.json"}
-```
-
-Tested on macOS: clangd finds all headers in every file in `src`. `uv pip install .`, `uv build` and `pip install -e .` still work.
+Tested on macOS with VS Code and clangd. `uv pip install .`, `uv build` and `pip install -e .` still work.
 
 **Correction:** this page first suggested `no-build-isolation-package = ["iminuit"]` for uv. Don't use it: `uv pip install .` in a new environment and `uv build` then fail, because scikit-build-core is missing. Both are used in CI.
 
@@ -375,7 +371,14 @@ One difference: uv installs its own Python builds, not the official ones from py
 ### Is mold still useful?
 
 No. mold is a fast linker, used on Linux in `test.yml` and `coverage.yml` since [#996](https://github.com/scikit-hep/iminuit/pull/996), where it saved about 6 seconds.
-Measured again with 4 cores, the link step takes 4.6 s with the standard linker, and also with gold, another fast linker. Almost all of that is the compiler optimizing across files. Linking itself takes 0.005 s, so mold cannot gain anything.
+Measured on Ubuntu 26.04 with 4 cores (median):
+
+| | GNU ld 2.46 | mold 2.40 |
+|---|---:|---:|
+| Link step (10 runs) | 3.87 s | 3.77 s |
+| Full build (3 runs) | 22.7 s | 22.6 s |
+
+Almost all of the link step is the compiler optimizing across files, so a faster linker cannot gain much.
 Remove both lines. Keep the compiler cache (ccache), which does help.
 
 ### Why is there an iOS build?
