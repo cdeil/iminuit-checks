@@ -18,7 +18,7 @@ Nothing here is decided or submitted. Line numbers refer to `develop` at [`3535e
 
 ## The plan: small pull requests
 
-Starting point: the [17 ready pull requests](overview.md#ready-in-this-order) and [#1175](https://github.com/scikit-hep/iminuit/pull/1175) are merged.
+The current state of all pull requests is in the [overview](overview.md).
 Sizes are estimates of added plus removed lines, with tests. Inside a block the order does not matter.
 
 | # | Pull request | Lines | Tested | Closes |
@@ -27,7 +27,7 @@ Sizes are estimates of added plus removed lines, with tests. Inside a block the 
 | 1 | `hesse`, `minos` and `mncontour` respect `precision` | 30 | yes | |
 | 2 | Contour levels from the standard library, correct beyond 8 sigma | 50 | formula | |
 | 3 | Limits from annotations given as strings | 30 | no | |
-| 4 | Clear errors for the 6 asserts that users can hit | 90 | no | [#1192](https://github.com/scikit-hep/iminuit/issues/1192): 37, 40 |
+| 4 | Later: clear errors for the 6 asserts that users can hit | 90 | no | [#1192](https://github.com/scikit-hep/iminuit/issues/1192): 37, 40 |
 | 5 | `hesse()` warns when it makes a valid minimum invalid | 30 | no | [#746](https://github.com/scikit-hep/iminuit/issues/746) |
 | 6 | Keyword-only cost functions | 60 | no | [#981](https://github.com/scikit-hep/iminuit/issues/981) |
 | 7 | Small fixes in `util.py` | 80 | no | [#1192](https://github.com/scikit-hep/iminuit/issues/1192): 25, 26, 27, 34 |
@@ -45,7 +45,7 @@ Sizes are estimates of added plus removed lines, with tests. Inside a block the 
 | 17 | Pickling without memory tricks, in two parts | 2 × 95 | yes | |
 | 18 | Remove the old API, in three parts | 3 × 90 | no | [#1192](https://github.com/scikit-hep/iminuit/issues/1192): 28, 29, 81 |
 | 19 | One decorator for the five numba wrappers | 90 | no | |
-| 20 | Replace the other 8 asserts, enable ruff rule `S101` | 50 | no | |
+| 20 | Later: the other 19 asserts, ruff rule `S101` | 70 | no | |
 | | **Tests** | | | |
 | 21 | Gradients, `g2` and `hessian`: wrong size, NaN, wrong type | 90 | no | |
 | 22 | Fits in several threads | 30 | yes | |
@@ -129,7 +129,7 @@ Needs a decision, because other projects may still use them. A minor release (2.
 
 ### 3. No assert in library code
 
-`assert` disappears with `python -O` and gives users no helpful message. [#1266](https://github.com/scikit-hep/iminuit/pull/1266) removes 12 that cannot fail. 14 remain.
+To be handled later, in separate pull requests. `assert` disappears with `python -O` and gives users no helpful message. 25 are in the library: 11 cannot fail, 14 are listed here.
 
 Users can hit these six:
 
