@@ -15,7 +15,7 @@ Checked on 2026-12-18. Script: [checks/downstream/analyse.py](checks/downstream/
   tensorwaves do not create any iminuit cost function. They use `Minuit` with their own likelihoods.
 - **Leaving it as it is does not settle it.** The classes declare `__slots__` and have a `__dict__` anyway, so every
   review will find it again. Either the slots become real or the code says that the `__dict__` is wanted.
-- **Suggestion:** warn for one release when an unknown attribute is set, then merge #1288.
+- **Decision on 2026-12-18:** propose to merge #1288 as it is (option A below). The effect on users is very small, and a misspelt attribute should be an error.
 
 ## Why this was flagged
 
@@ -87,5 +87,6 @@ with 17 calls. It sets no extra attributes and is not affected.
 | B. Warn first, then merge | For one release, setting an unknown attribute gives a `FutureWarning` that says the line has no effect. One release later #1288 goes in. About 15 lines now. Nobody's script stops, and the mistake becomes visible at once |
 | C. Keep the `__dict__` and say so | `__slots__ = ("__dict__", "__weakref__")` on `MaskedCostWithPulls` with a comment. Nothing changes for users, reviews stop finding it, misspelt attributes stay silent |
 
-Option B is the suggestion. It gives the benefit of option A, a mistake is no longer silent, without stopping an
-analysis on an upgrade, and after it the slots are real, so the question does not come back.
+Option A was chosen on 2026-12-18 and proposed in the pull request: no library or package is affected, the affected
+scripts contain a mistake that should be an error, and the fix for them is one line. Option B was the more careful
+alternative: the same result one release later, without stopping a script on the upgrade.
