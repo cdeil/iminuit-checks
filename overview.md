@@ -1,24 +1,26 @@
 # Open pull requests and issues
 
-State of 2026-12-18, 02:00 CET, against `develop` at [`6df89bf`](https://github.com/scikit-hep/iminuit/commit/6df89bf8d3e621964c687aee655b9056ce147558).
+State of 2026-12-18, 12:00 CET, against `develop` at [`7175ac9`](https://github.com/scikit-hep/iminuit/commit/7175ac9a103eca5f3032bfdf5340d7259564ba2d).
 
-How this was checked: `develop` passes 828 tests (macOS, Python 3.14) and has no ruff or mypy errors. The open pull
-requests were merged into scratch copies of it, alone and all together (881 passing tests). All changes by contributors were read.
+How this was checked: in the night before, `develop` at `6df89bf` passed 828 tests (macOS, Python 3.14) and had no ruff or mypy errors. The pull
+requests open then were merged into scratch copies of it, alone and all together (881 passing tests), and all changes by contributors were read.
+The three pull requests that were merged since and the three new ones from the morning of 2026-12-18 were not tested here again.
 
 ## Pull requests: 11 open
 
 Merged on 2026-12-17 and in the night after: [#1240](https://github.com/scikit-hep/iminuit/pull/1240), [#1268](https://github.com/scikit-hep/iminuit/pull/1268), [#1215](https://github.com/scikit-hep/iminuit/pull/1215), [#1254](https://github.com/scikit-hep/iminuit/pull/1254), [#1265](https://github.com/scikit-hep/iminuit/pull/1265), [#1259](https://github.com/scikit-hep/iminuit/pull/1259), [#1258](https://github.com/scikit-hep/iminuit/pull/1258), [#1223](https://github.com/scikit-hep/iminuit/pull/1223), [#1262](https://github.com/scikit-hep/iminuit/pull/1262), [#1263](https://github.com/scikit-hep/iminuit/pull/1263), [#1266](https://github.com/scikit-hep/iminuit/pull/1266), [#1270](https://github.com/scikit-hep/iminuit/pull/1270), [#1269](https://github.com/scikit-hep/iminuit/pull/1269), [#1264](https://github.com/scikit-hep/iminuit/pull/1264), [#1271](https://github.com/scikit-hep/iminuit/pull/1271), [#1239](https://github.com/scikit-hep/iminuit/pull/1239), [#1231](https://github.com/scikit-hep/iminuit/pull/1231). That is 17.
+Merged on 2026-12-18 after the one-day wait: [#1224](https://github.com/scikit-hep/iminuit/pull/1224), [#1232](https://github.com/scikit-hep/iminuit/pull/1232), [#1247](https://github.com/scikit-hep/iminuit/pull/1247).
 
 ### From contributors
 
 | PR | Lines | What it does | State | Next step |
 |---|---|---|---|---|
-| [#1224](https://github.com/scikit-hep/iminuit/pull/1224) | +69 −1 | `mask` works on multidimensional unbinned data | Approved on 2026-12-17, CI green | Merge from the afternoon of 2026-12-18, if no other maintainer objects |
-| [#1232](https://github.com/scikit-hep/iminuit/pull/1232) | +31 −1 | `use_pdf="approximate"` for multidimensional histograms | Approved on 2026-12-17, CI green | Same |
-| [#1247](https://github.com/scikit-hep/iminuit/pull/1247) | +8 −5 | Repairs three tests that could not fail | Approved on 2026-12-17, CI green | Same |
 | [#1242](https://github.com/scikit-hep/iminuit/pull/1242) | +54 −3 | Pulls and `ndata` of masked 2D histograms | CI green, no review yet. Checked here: boolean masks in 2D and 3D fail in 12 of 12 cases on `develop` and in none with it | Review and approve |
-| [#1175](https://github.com/scikit-hep/iminuit/pull/1175) (draft) | +5 −11 | No sorting before the sum in `UnbinnedNLL`, which makes [large fits 5 to 6 times faster](benchmarks.md#unbinned-fits-became-slower) | Changes requested: is a more precise sum worth it? Measured in [summation.md](summation.md): `np.sum` is within one unit in the last place, the sort never helped | Merge as it is; treat the numba sums separately |
-| [#1260](https://github.com/scikit-hep/iminuit/pull/1260) (draft) | +54 −0 | Warns when a start value close to a limit is moved | On hold. The cause is in Minuit2, see [below](#the-moved-start-value-1106-and-1260) | Fix Minuit2 first, then decide what is left to warn about |
+| [#1175](https://github.com/scikit-hep/iminuit/pull/1175) | +5 −11 | No sorting before the sum in `UnbinnedNLL`, which makes [large fits 5 to 6 times faster](benchmarks.md#unbinned-fits-became-slower) | Approved on 2026-12-18, no longer a draft, CI green. `np.sum` is within one unit in the last place and the sort never helped: [summation.md](summation.md). Two questions about numba came in the comments; both are [answered there](summation.md#where-this-is-tracked-in-numba-and-numpy) | Merge from the late morning of 2026-12-19, if no other maintainer objects |
+| [#1260](https://github.com/scikit-hep/iminuit/pull/1260) (draft) | +54 −0 | Warns when a start value close to a limit is moved | On hold. The cause is in Minuit2, see [below](#the-moved-start-value-1106-and-1260). Its author agrees and offers three ways: keep the warning until iminuit ships a fixed Minuit2, close it, or help with the fix | Decide whether the warning goes in as a stopgap |
+| [#1272](https://github.com/scikit-hep/iminuit/pull/1272) (draft) | +115 −0 | Cost functions with keyword-only parameters or `**kwargs` ([#981](https://github.com/scikit-hep/iminuit/issues/981)) | New on 2026-12-18. Tests pass, coverage drops by 0.07 %. The author asks where the adapter should live and whether gradients should be supported | Answer the design questions |
+| [#1273](https://github.com/scikit-hep/iminuit/pull/1273) | +35 −11 | "2.30" compares equal to "2.30.0" (item 29), and a rejected `mask` keeps the previous one (item 32) | New on 2026-12-18, CI green. Change read, not tested here | Review. Replaces the local branch `transactional-cost-mask` |
+| [#1274](https://github.com/scikit-hep/iminuit/pull/1274) | +17 −6 | LaTeX output keeps the sign of minus infinity (item 30), no warning from the log spacing check for one point (item 34) | New on 2026-12-18, CI green. Change read, not tested here | Review. Replaces the local branch `pdg-latex-preserve-sign` |
 | [#1216](https://github.com/scikit-hep/iminuit/pull/1216) | +65 −0 | Lazy imports | On hold: PySide6 breaks with the lazy imports of Python 3.15 | Wait for PySide6 |
 | [#1198](https://github.com/scikit-hep/iminuit/pull/1198) (draft) | +19 −24 | First slider move in the notebook widget | On hold by its author. Conflict in `ipywidget.py` | Wait |
 | [#1126](https://github.com/scikit-hep/iminuit/pull/1126) | +582 −26 | Custom integrators for PDFs | Conflict in `cost.py`. No answer since 2026-06-15. On 2026-12-18 a maintainer wrote that the feature is wanted, but not in this form | Close the pull request, keep [#1115](https://github.com/scikit-hep/iminuit/issues/1115) open |
@@ -28,7 +30,7 @@ Merged on 2026-12-17 and in the night after: [#1240](https://github.com/scikit-h
 | PR | Lines | What it does | State | Next step |
 |---|---|---|---|---|
 | [#1261](https://github.com/scikit-hep/iminuit/pull/1261) | +15 −33 | Python 3.11 or newer | One maintainer agrees, another slightly prefers it after the release | Merge right after the release |
-| [#1267](https://github.com/scikit-hep/iminuit/pull/1267) | +24 −1 | VS Code and clangd find the pybind11 headers | Review question: is there a less hacky way? | A simpler variant is prepared: no CMake code, the documented way of scikit-build-core (build without isolation into `build/`), one command in the contributor guide. clangd then reports no errors in all C++ files |
+| [#1267](https://github.com/scikit-hep/iminuit/pull/1267) | +24 −1 | VS Code and clangd find the pybind11 headers | Review question: is there a less hacky way? Two macOS wheel jobs did not finish (a download timeout while installing uv, and a cancelled job), so CI needs a rerun | A simpler variant is prepared: no CMake code, the documented way of scikit-build-core (build without isolation into `build/`), one command in the contributor guide. clangd then reports no errors in all C++ files |
 
 ### The moved start value: [#1106](https://github.com/scikit-hep/iminuit/issues/1106) and [#1260](https://github.com/scikit-hep/iminuit/pull/1260)
 
@@ -43,17 +45,17 @@ An independent review of the fix found a regression for a start exactly on a lim
 
 ### Prepared and tested, not submitted
 
-Local branches, each merged into today's `develop` and tested there (macOS, Python 3.14). "Fails without" is the number of
+Local branches, each merged into `develop` at `6df89bf` and tested there (macOS, Python 3.14). "Fails without" is the number of
 tests that fail when the tests of the branch run without its change. Except for the first two, they were written on 2026-12-14 and have not been read line by line again.
 
 | Branch | Lines | What it does | Fails without | Passes with | Note |
 |---|---|---|---|---|---|
 | `qt-limits-before-fit` | +25 −4 | Qt widget: a changed limit applies before the fit that it triggers (item 46). Before, the fit used the old limit and the widget showed another value than `Minuit` held | 2 | 830 | New on 2026-12-18 |
 | `test-isolation` | +10 −13 | Tests: `mkdir(exist_ok=True)` for `tests/fig`, and `monkeypatch` in `test_progressbar_html` (item 55) | | 828 | Tests only. Running `test_draw.py` alone with 3 workers on a fresh checkout failed in 10 of 30 runs before and in 0 of 30 after |
-| `pdg-latex-preserve-sign` | +6 −3 | LaTeX output keeps the sign of minus infinity ([#1192](https://github.com/scikit-hep/iminuit/issues/1192) item 30) | 1 | 828 | |
-| `transactional-cost-mask` | +27 −3 | A failed `mask` assignment keeps the old mask (item 32) | 2 | 830 | After [#1242](https://github.com/scikit-hep/iminuit/pull/1242), same lines |
+| `pdg-latex-preserve-sign` | +6 −3 | LaTeX output keeps the sign of minus infinity ([#1192](https://github.com/scikit-hep/iminuit/issues/1192) item 30) | 1 | 828 | Not needed any more: [#1274](https://github.com/scikit-hep/iminuit/pull/1274) does it |
+| `transactional-cost-mask` | +27 −3 | A failed `mask` assignment keeps the old mask (item 32) | 2 | 830 | Not needed any more: [#1273](https://github.com/scikit-hep/iminuit/pull/1273) does it |
 | `warn-hesse-invalid-minimum` | +77 −5 | `hesse()` warns when it makes a valid minimum invalid ([#746](https://github.com/scikit-hep/iminuit/issues/746)) | 1 | 833 | |
-| `unbinned-mask-layout` | +10 −2 | Masked multidimensional data stays C-contiguous. With [#1224](https://github.com/scikit-hep/iminuit/pull/1224) alone, `data[..., mask]` turns C-ordered data into Fortran order, while Fortran-ordered data needs no conversion | 20 | 876 | On top of [#1224](https://github.com/scikit-hep/iminuit/issues/1224): suggest it there or send it after the merge |
+| `unbinned-mask-layout` | +10 −2 | Masked multidimensional data stays C-contiguous. With [#1224](https://github.com/scikit-hep/iminuit/pull/1224) alone, `data[..., mask]` turns C-ordered data into Fortran order, while Fortran-ordered data needs no conversion | 20 | 876 | [#1224](https://github.com/scikit-hep/iminuit/pull/1224) is merged: rebase on `develop`, then it can be sent |
 | `extended-unbinned-empty-gradient` | +9 −1 | Gradient of `ExtendedUnbinnedNLL` when the mask leaves no events (division by zero today) | 4 | 876 | On top of the previous one |
 | `asy-zero-prediction` | +25 −1 | `Template(method="asy")`: keeps bins where the model predicts exactly zero with zero variance, which are dropped today | 3 | 831 | Follow-up to [#1231](https://github.com/scikit-hep/iminuit/pull/1231). Alternative to the next one, a design question |
 | `asy-parametric-zero-mean` | +49 −1 | Same case: returns infinity for a positive count in such a bin when the model has no template arrays | 3 | 833 | Alternative to the previous one |
@@ -62,7 +64,7 @@ tests that fail when the tests of the branch run without its change. Except for 
 | `docs-wide-parameter-limits` | +13 | FAQ: effect of very wide limits | | 828 | Docs only. Revise after the Minuit2 fix |
 | `docs-custom-bin-integration` | +41 | FAQ: own integration over bins | | 828 | Docs only |
 | `audit-cost-tests` | +17 −9 | Tests that could not fail (item 53) | | 828 | Tests only |
-| `minos-gradient-delta` | +6 −1 | Checks the gradient calls in MINOS | | 828 | Tests only, on top of [#1247](https://github.com/scikit-hep/iminuit/pull/1247) |
+| `minos-gradient-delta` | +6 −1 | Checks the gradient calls in MINOS | | 828 | Tests only. [#1247](https://github.com/scikit-hep/iminuit/pull/1247) is merged: rebase on `develop`, then it can be sent |
 
 Four older branches need a rebase before they can be judged (`partial-signature`, `covariance-cast-check`, `validate-covariance-cast`, `observe-python-g2-callback`).
 
@@ -82,7 +84,7 @@ Asserts in the library are handled separately and later. Details are in [ideas](
 | [#1106](https://github.com/scikit-hep/iminuit/issues/1106) | 2025-08-26 | Huge limits move the start value | Confirmed. Comes from the variable transformation in Minuit2. A user wrote that the value should never move | Fix in Minuit2 is [prepared](#the-moved-start-value-1106-and-1260) |
 | [#1041](https://github.com/scikit-hep/iminuit/issues/1041) | 2024-09-21 | Default `use_simplex=True` changed results | Answered in 2024, the default is there to stay | Close |
 | [#982](https://github.com/scikit-hep/iminuit/issues/982) | 2024-04-05 | Arrays of different sizes as arguments | Still not possible. The discussion ended with "not a good fit" | Close, with a short FAQ example on packing parameters into one array |
-| [#981](https://github.com/scikit-hep/iminuit/issues/981) | 2024-04-02 | Keyword-only cost functions | Still fails: `def cost(*, a, b)` gives "a is not one of the parameters []" | Small feature (about 60 lines), or at least a clearer message |
+| [#981](https://github.com/scikit-hep/iminuit/issues/981) | 2024-04-02 | Keyword-only cost functions | Still fails: `def cost(*, a, b)` gives "a is not one of the parameters []" | The draft [#1272](https://github.com/scikit-hep/iminuit/pull/1272) implements it |
 | [#746](https://github.com/scikit-hep/iminuit/issues/746) | 2022-04-05 | `hesse()` can make a valid minimum invalid | Still happens, but only with strategy 0: 23 of 1497 random fits, and none of 1499 with the default strategy | Branch `warn-hesse-invalid-minimum` is ready: warn and suggest another `migrad()` |
 | [#718](https://github.com/scikit-hep/iminuit/issues/718) | 2022-03-03 | Parallel computation | Documented on the benchmark page; works with numba | Add the [note on threads](benchmarks.md#parallel-fits), then close |
 | [#695](https://github.com/scikit-hep/iminuit/issues/695) | 2021-10-25 | Tutorial on MCMC | No activity since 2021 | Close unless somebody wants to write it |
@@ -97,9 +99,9 @@ With the suggestions above, 11 issues could be closed soon: [#1142](https://gith
 
 Checked again on `develop`. The last 19 items were checked on 2026-12-18.
 
-- **Done:** 14 ([#1231](https://github.com/scikit-hep/iminuit/issues/1231)), 36 ([#1223](https://github.com/scikit-hep/iminuit/issues/1223)), 52 ([#1254](https://github.com/scikit-hep/iminuit/issues/1254)). Partly: 39 (static methods), 66 and 89 ([#1264](https://github.com/scikit-hep/iminuit/issues/1264)), 80 ([#1266](https://github.com/scikit-hep/iminuit/issues/1266)), 85 and 87 ([#1263](https://github.com/scikit-hep/iminuit/issues/1263), [#1264](https://github.com/scikit-hep/iminuit/issues/1264)), 86 (`super` and `yield from`).
-- **Covered by open pull requests:** 49–51 ([#1247](https://github.com/scikit-hep/iminuit/issues/1247)), 69 ([#1175](https://github.com/scikit-hep/iminuit/issues/1175)), 88 ([#1261](https://github.com/scikit-hep/iminuit/issues/1261)).
-- **Prepared in a local branch:** 30, 32, 46, 53, 55 (without the backend setting), see [above](#prepared-and-tested-not-submitted).
+- **Done:** 14 ([#1231](https://github.com/scikit-hep/iminuit/issues/1231)), 36 ([#1223](https://github.com/scikit-hep/iminuit/issues/1223)), 49–51 ([#1247](https://github.com/scikit-hep/iminuit/issues/1247)), 52 ([#1254](https://github.com/scikit-hep/iminuit/issues/1254)). Partly: 39 (static methods), 66 and 89 ([#1264](https://github.com/scikit-hep/iminuit/issues/1264)), 80 ([#1266](https://github.com/scikit-hep/iminuit/issues/1266)), 85 and 87 ([#1263](https://github.com/scikit-hep/iminuit/issues/1263), [#1264](https://github.com/scikit-hep/iminuit/issues/1264)), 86 (`super` and `yield from`).
+- **Covered by open pull requests:** 29 and 32 ([#1273](https://github.com/scikit-hep/iminuit/issues/1273)), 30 and 34 ([#1274](https://github.com/scikit-hep/iminuit/issues/1274)), 69 ([#1175](https://github.com/scikit-hep/iminuit/issues/1175)), 88 ([#1261](https://github.com/scikit-hep/iminuit/issues/1261)).
+- **Prepared in a local branch:** 46, 53, 55 (without the backend setting), see [above](#prepared-and-tested-not-submitted).
 - **No longer happen:** 33, and from 40 the name mismatch and the short mask.
 - **Performance, duplication or tidiness, no wrong result:** 71–76, 79, 82–84, 86, 89–91. Worth a pull request only where it is a few lines: unused names in the tests (83), the typo "covage" in the noxfile (84), four dict comprehensions (86), `minversion` of pytest and the stale `.gitignore` (91).
 - **Still happen:**
@@ -112,11 +114,11 @@ Checked again on `develop`. The last 19 items were checked on 2026-12-18.
 | 26 | A rejected error of 0 is replaced without looking at the parameter value | small |
 | 27 | The docstring parser returns `**kwargs` as a parameter | small |
 | 28 | A deprecated keyword silently overrides the new one | goes away with the [deprecated API](ideas.md#1-remove-old-api) |
-| 29 | Version "2.30" counts as older than "2.30.0" | goes away with the deprecated API |
-| 30 | LaTeX output shows minus infinity without the sign | small |
+| 29 | Version "2.30" counts as older than "2.30.0" | open pull request [#1273](https://github.com/scikit-hep/iminuit/pull/1273) |
+| 30 | LaTeX output shows minus infinity without the sign | open pull request [#1274](https://github.com/scikit-hep/iminuit/pull/1274) |
 | 31 | `pdg_format(1, 0.3549)` gives `1.0 ± 0.4`, not `1.00 ± 0.35` | check the PDG rule first |
-| 32 | A failed `mask` assignment leaves the bad mask in place | small |
-| 34 | Log spacing detection still warns for a single point | small |
+| 32 | A failed `mask` assignment leaves the bad mask in place | open pull request [#1273](https://github.com/scikit-hep/iminuit/pull/1273) |
+| 34 | Log spacing detection still warns for a single point | open pull request [#1274](https://github.com/scikit-hep/iminuit/pull/1274) |
 | 35 | Parameter names are not escaped in HTML | small |
 | 37, 40 | Assertion errors that users can trigger, see [ideas](ideas.md#3-no-assert-in-library-code) | medium |
 | 39 | `print_level` is per thread: set in the main thread, a worker thread reads 0 and prints nothing | docstring, or a design decision |

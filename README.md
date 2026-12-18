@@ -14,8 +14,8 @@ These are working notes, not an official document of the project. Nothing in her
 
 ## In short
 
-- **11 pull requests are open, 9 of them from contributors.** 17 were merged on 2026-12-17 and in the night after. What each one waits for: [overview](overview.md#from-contributors).
-- **Merge [#1175](https://github.com/scikit-hep/iminuit/pull/1175) before the release.** `UnbinnedNLL` fits with many points are 5–6 times slower than in 2022, and this pull request fixes it. The sum without the sort is as precise as before: [summation.md](summation.md).
+- **11 pull requests are open, 9 of them from contributors.** 20 were merged since 2026-12-17. What each one waits for: [overview](overview.md#from-contributors).
+- **Merge [#1175](https://github.com/scikit-hep/iminuit/pull/1175) before the release.** `UnbinnedNLL` fits with many points are 5–6 times slower than in 2022, and this pull request fixes it. It is approved since 2026-12-18. The sum without the sort is as precise as before: [summation.md](summation.md).
 - **The start value that moves near a limit comes from Minuit2.** A fix there is prepared and tested: [overview](overview.md#the-moved-start-value-1106-and-1260).
 - **11 of 16 issues can be closed soon**, most by merging something or with a short answer.
 - **The release is already automatic.** It starts when `main` is moved forward to `develop`; there is no button and no manual tag.
@@ -29,4 +29,4 @@ These are working notes, not an official document of the project. Nothing in her
 4. [Pyrefly or ty](ideas.md#type-checking) instead of mypy?
 5. Close the old feature requests that nobody works on ([#309](https://github.com/scikit-hep/iminuit/issues/309), [#660](https://github.com/scikit-hep/iminuit/issues/660), [#661](https://github.com/scikit-hep/iminuit/issues/661), [#695](https://github.com/scikit-hep/iminuit/issues/695))?
 
-State: 2026-12-18, `develop` at [`6df89bf`](https://github.com/scikit-hep/iminuit/commit/6df89bf8d3e621964c687aee655b9056ce147558). The review was done with the help of AI (Claude Code).
+State: 2026-12-18, `develop` at [`7175ac9`](https://github.com/scikit-hep/iminuit/commit/7175ac9a103eca5f3032bfdf5340d7259564ba2d). The review was done with the help of AI (Claude Code).
