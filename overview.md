@@ -110,7 +110,7 @@ Four older branches need a rebase before they can be judged (`partial-signature`
 
 All nine merge without conflict together with the open pull requests [#1242](https://github.com/scikit-hep/iminuit/pull/1242) and [#1273](https://github.com/scikit-hep/iminuit/pull/1273) to [#1279](https://github.com/scikit-hep/iminuit/pull/1279) and the four branches above; that combination passes 915 tests and ruff.
 
-**Three more, prepared on 2026-12-18 and not submitted yet:**
+**Three more, prepared on 2026-12-18. The branches are pushed and the pull requests are ready to be submitted.** No open pull request covers them; [#1274](https://github.com/scikit-hep/iminuit/pull/1274) changes other lines of `pdg_format.py`, and all merge cleanly together:
 
 | Branch | Lines | What it fixes | Evidence |
 |---|---|---|---|
