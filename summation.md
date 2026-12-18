@@ -163,8 +163,9 @@ with a compiler. With numba they work only without `fastmath`, which iminuit doe
    faster than the sort and as precise.
 2. **Optional: block sums plus `math.fsum`** (five lines) if an exactly rounded result is wanted. It needs terms of
    one sign to be reliable, which a sum of logarithms usually has. No fit result changes.
-3. **Separate topic: the four remaining numba versions.** They are worth keeping for small arrays. A size limit in
-   their wrappers (numba below about 10 000 points, NumPy above) would keep that gain and give large arrays the
-   pairwise sum. A jitted sum of our own is not needed. The precision of `np.sum` inside numba is numba's to fix.
+3. **The four remaining numba versions are fine as they are.** They pay off for small arrays. For large arrays they
+   are slower and less precise than NumPy, but the error does no harm in a fit. A size limit in their wrappers
+   (numba below about 10 000 points, NumPy above) would be a possible improvement. It is not urgent, and the precision
+   improves by itself once numba sums pairwise.
 4. **Separate idea: an offset option** as in RooFit and zfit. It is the only measure that makes the function value
    more precise than the last bit of a large total.
