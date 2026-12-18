@@ -1,6 +1,6 @@
 # Open pull requests and issues
 
-State of 2026-12-18, 16:00 CET, against `develop` at [`205f032`](https://github.com/scikit-hep/iminuit/commit/205f032e281e78df3ca6d7419de173d6b44fc429).
+State of 2026-12-18, 17:30 CET, against `develop` at [`205f032`](https://github.com/scikit-hep/iminuit/commit/205f032e281e78df3ca6d7419de173d6b44fc429).
 
 How this was checked: in the night before, `develop` at `6df89bf` passed 828 tests (macOS, Python 3.14) and had no ruff or mypy errors. The pull
 requests open then were merged into scratch copies of it, alone and all together (881 passing tests), and all changes by contributors were read.
@@ -110,6 +110,14 @@ Four older branches need a rebase before they can be judged (`partial-signature`
 
 All nine merge without conflict together with the open pull requests [#1242](https://github.com/scikit-hep/iminuit/pull/1242) and [#1273](https://github.com/scikit-hep/iminuit/pull/1273) to [#1279](https://github.com/scikit-hep/iminuit/pull/1279) and the four branches above; that combination passes 915 tests and ruff.
 
+**Three more, prepared on 2026-12-18 and not submitted yet:**
+
+| Branch | Lines | What it fixes | Evidence |
+|---|---|---|---|
+| `pdg-rounding-thresholds` | +14 −3 | `pdg_format` rounded the error to three digits first and then again (item 31). Against the PDG rule in exact decimal arithmetic, the old output has a wrong last digit for 3.0 % of 200 000 random errors, for example 0.1254 is shown as 0.12, and the new output for none | 877 tests pass, the new cases fail without the change |
+| `nox-offline` | +7 −3 | Every `nox` command asked python.org for the latest Python release and failed offline (item 59). It now falls back to the Python that runs nox | `nox -l` with the network blocked fails before and works after |
+| `coverage-config-pyproject` | +7 −7 | `.coveragerc` moves into `pyproject.toml` | The coverage report is identical: the same 14 missed lines of 4030 |
+
 ### Asserts: later, in their own pull requests
 
 Asserts in the library are handled separately and later. Details are in [ideas](ideas.md#3-no-assert-in-library-code).
@@ -162,7 +170,7 @@ are merged, the rest fits into a few small issues.
 | 28 | A deprecated keyword silently overrides the new one | goes away with the [deprecated API](ideas.md#1-remove-old-api) |
 | 29 | Version "2.30" counts as older than "2.30.0" | open pull request [#1273](https://github.com/scikit-hep/iminuit/pull/1273) |
 | 30 | LaTeX output shows minus infinity without the sign | open pull request [#1274](https://github.com/scikit-hep/iminuit/pull/1274) |
-| 31 | `pdg_format(1, 0.3549)` gives `1.0 ± 0.4`, not `1.00 ± 0.35` | check the PDG rule first |
+| 31 | `pdg_format(1, 0.3549)` gives `1.0 ± 0.4`, not `1.00 ± 0.35`. The same double rounding gives a wrong last digit in 3 % of all cases | branch `pdg-rounding-thresholds` |
 | 32 | A failed `mask` assignment leaves the bad mask in place | open pull request [#1273](https://github.com/scikit-hep/iminuit/pull/1273) |
 | 34 | Log spacing detection still warns for a single point | open pull request [#1274](https://github.com/scikit-hep/iminuit/pull/1274) |
 | 35 | Parameter names are not escaped in HTML | branch `html-escape-names` |
@@ -175,5 +183,5 @@ are merged, the rest fits into a few small issues.
 | 53 | One test compares without `assert`, another tests the wrong class | small |
 | 54 | `test_without_numba.py` right before `test_LeastSquares_pickle` breaks the second test | branch `hide-modules-restore` |
 | 55 | Tests: `mkdir` without `exist_ok` fails in 5 of 40 parallel runs of `test_draw.py`; a monkeypatch is not restored; the backend is set at import | small, tests only |
-| 59 | `nox` needs the network to start | small |
+| 59 | `nox` needs the network to start | branch `nox-offline` |
 | 78 | Cost functions have a `__dict__` although they define `__slots__` | branch `masked-cost-slots` |
