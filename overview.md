@@ -54,8 +54,8 @@ tests that fail when the tests of the branch run without its change. Except for 
 | `warn-hesse-invalid-minimum` | +77 −5 | `hesse()` warns when it makes a valid minimum invalid ([#746](https://github.com/scikit-hep/iminuit/issues/746)) | 1 | 833 | |
 | `unbinned-mask-layout` | +10 −2 | Masked multidimensional data stays C-contiguous. With [#1224](https://github.com/scikit-hep/iminuit/pull/1224) alone, `data[..., mask]` turns C-ordered data into Fortran order, while Fortran-ordered data needs no conversion | 20 | 876 | On top of [#1224](https://github.com/scikit-hep/iminuit/issues/1224): suggest it there or send it after the merge |
 | `extended-unbinned-empty-gradient` | +9 −1 | Gradient of `ExtendedUnbinnedNLL` when the mask leaves no events (division by zero today) | 4 | 876 | On top of the previous one |
-| `asy-zero-prediction` | +25 −1 | `Template(method="asy")`: bins with zero expectation | 3 | 831 | Follow-up to [#1231](https://github.com/scikit-hep/iminuit/pull/1231), which is merged |
-| `asy-parametric-zero-mean` | +49 −1 | `Template(method="asy")`: clear error for a zero mean in a purely parametric model | 3 | 833 | Same |
+| `asy-zero-prediction` | +25 −1 | `Template(method="asy")`: keeps bins where the model predicts exactly zero with zero variance, which are dropped today | 3 | 831 | Follow-up to [#1231](https://github.com/scikit-hep/iminuit/pull/1231). Alternative to the next one, a design question |
+| `asy-parametric-zero-mean` | +49 −1 | Same case: returns infinity for a positive count in such a bin when the model has no template arrays | 3 | 833 | Alternative to the previous one |
 | `docs-migrad-local-retries` | +10 −8 | Docstring: `migrad` searches locally ([#639](https://github.com/scikit-hep/iminuit/issues/639)) | | 828 | Docs only |
 | `docs-hesse-validity` | +7 | Docstring: `hesse()` can change the validity | | 828 | Docs only, goes with the warning |
 | `docs-wide-parameter-limits` | +13 | FAQ: effect of very wide limits | | 828 | Docs only. Revise after the Minuit2 fix |
