@@ -101,5 +101,7 @@ hiding `json` would hide `jsonschema` too; the prototype matches whole names.
 
 ## Suggestion
 
-Option 2. It keeps the tests, removes the helper from the installed package, makes the bug of item 54 impossible and
+Option 2. It is prepared as the branch `hide-modules-in-tests` (+108 −125 in 10 files): 877 tests pass in the default
+order, with the `test_without_*` files first, in reverse file order and with three workers, and the same 14 lines are
+missed by coverage as on `develop`. It keeps the tests, removes the helper from the installed package, makes the bug of item 54 impossible and
 is less code than today. Option 1 is the fallback if the change should stay as small as possible before the release.

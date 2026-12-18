@@ -7,12 +7,23 @@ Checked on 2026-12-18. Script: [checks/downstream/analyse.py](checks/downstream/
 
 ## In short
 
-- **Yes, it breaks some users.** Of 171 public repositories that create one of these four objects, 2 set an attribute
+- **It breaks a few scripts.** Of 171 public repositories that create one of these four objects, 2 set an attribute
   that does not exist. Today that line does nothing. With the change it raises `AttributeError` and the script stops.
+- **What breaks is a mistake.** All 36 affected lines are the same misspelt `errordef`. No repository sets an extra
+  attribute on purpose, takes a weak reference or uses `vars()`. So the change would mostly make silent mistakes visible.
 - **No large library is affected.** Gammapy, pyhf, zfit, hist, threeML, flavio, ctapipe, cabinetry, PISA, pyerrors and
   tensorwaves do not create any iminuit cost function. They use `Minuit` with their own likelihoods.
-- **The change brings users nothing.** It saves one dictionary per cost function. No result changes and nothing gets faster.
-- **Suggestion:** do not merge #1288 and leave item 78 as it is.
+- **Leaving it as it is does not settle it.** The classes declare `__slots__` and have a `__dict__` anyway, so every
+  review will find it again. Either the slots become real or the code says that the `__dict__` is wanted.
+- **Suggestion:** warn for one release when an unknown attribute is set, then merge #1288.
+
+## Why this was flagged
+
+`__slots__` says that objects of a class have a fixed set of attributes. It only works if every class in the
+inheritance chain declares it. `MaskedCostWithPulls` does not, so Python gives the four classes below it a `__dict__`
+after all, and their own `__slots__` do nothing. `UnbinnedNLL` does not inherit from that class and has no `__dict__`.
+The code states one thing and does another, and the cost functions differ from each other for no visible reason.
+No result is wrong because of it.
 
 ## What changes
 
@@ -72,8 +83,9 @@ with 17 calls. It sets no extra attributes and is not affected.
 
 | Option | Effect |
 |---|---|
-| Close #1288, leave item 78 | Nothing breaks. Four classes keep a `__dict__` that their `__slots__` suggest they should not have |
-| Merge #1288 | Consistent with `UnbinnedNLL`. Breaks scripts that set an unknown attribute, here 2 of 171 repositories, and all code that takes weak references to these objects |
-| Merge it in a major release only | Same breakage, announced |
+| A. Merge #1288 now, with a note in the changelog | The slots are real and all cost functions behave alike. A misspelt attribute raises an error. Scripts with such a line stop after the upgrade, here 2 of 171 repositories; the fix is to delete the line |
+| B. Warn first, then merge | For one release, setting an unknown attribute gives a `FutureWarning` that says the line has no effect. One release later #1288 goes in. About 15 lines now. Nobody's script stops, and the mistake becomes visible at once |
+| C. Keep the `__dict__` and say so | `__slots__ = ("__dict__", "__weakref__")` on `MaskedCostWithPulls` with a comment. Nothing changes for users, reviews stop finding it, misspelt attributes stay silent |
 
-The first option is the suggestion: the gain is tidiness only.
+Option B is the suggestion. It gives the benefit of option A, a mistake is no longer silent, without stopping an
+analysis on an upgrade, and after it the slots are real, so the question does not come back.
