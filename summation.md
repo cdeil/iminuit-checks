@@ -14,7 +14,9 @@ Scripts: [checks/summation/](checks/summation).
 - **An exactly rounded sum costs little, but changes nothing in a fit.** Block sums plus `math.fsum` cost 20 to 30 % more
   than `np.sum`. Fit results differ by 10⁻⁹ of an error.
 - **The imprecise path is numba.** Inside a jitted function `np.sum` is a plain loop: hundreds to thousands of ulp off
-  for a million terms. From about 100 000 points on, the jitted cost functions are also not faster than NumPy.
+  for a million terms. This is known at numba and not fixed: [numba#10412](https://github.com/numba/numba/issues/10412).
+- **The other jitted cost functions pay off only for small arrays.** Below 1000 points they are 1.4 to 14 times faster
+  than NumPy, from 10 000 points on they are slower and less precise.
 - **What limits the precision is the size of the total.** A sum of 1.8 million cannot be known better than 2·10⁻¹⁰,
   whatever the algorithm. RooFit and zfit subtract an offset for this reason.
 
@@ -61,21 +63,67 @@ values are subtracted term by term, the total near the minimum is of order one a
 
 ## The jitted cost functions
 
-iminuit 2.33.0 and `develop`, both machines, error in ulp against `math.fsum`:
+After [#1175](https://github.com/scikit-hep/iminuit/pull/1175) four functions still have a numba version:
+`chi2`, `poisson_chi2`, `multinomial_chi2` and the soft L1 loss of `LeastSquares`.
+Measured with iminuit `develop` on the Mac and 2.33.0 on Linux, numba 0.68.1.
+Scripts: [jit_sizes.py](checks/summation/jit_sizes.py), [jit_fit.py](checks/summation/jit_fit.py).
 
-| Function | Points | NumPy version | numba version |
+### One call
+
+Time of the numba version divided by the time of the NumPy version, Mac / Linux. Below 1 numba is faster.
+The error is that of the numba version against `math.fsum` in ulp, over 20 data sets (8 for a million points).
+
+| Points | `chi2` | `poisson_chi2` | `multinomial_chi2` | Soft L1 | Error: mean, max |
+|---|---|---|---|---|---|
+| 10 | 0.15 / 0.14 | 0.09 / 0.07 | 0.09 / 0.07 | 0.09 / 0.09 | 0–1, 6 |
+| 100 | 0.22 / 0.19 | 0.21 / 0.17 | 0.23 / 0.18 | 0.17 / 0.14 | 0–3, 8 |
+| 1000 | 0.71 / 0.61 | 0.67 / 0.68 | 0.71 / 0.71 | 0.57 / 0.50 | 4–5, 14 |
+| 10 000 | 1.44 / 1.27 | 1.02 / 1.15 | 1.05 / 1.22 | 0.97 / 1.01 | 11–15, 42 |
+| 100 000 | 1.84 / 1.45 | 1.06 / 1.08 | 1.11 / 1.20 | 1.04 / 1.08 | 30–62, 188 |
+| 1 000 000 | 1.79 / 1.20 | 1.07 / 1.14 | 1.12 / 1.21 | 1.03 / 0.91 | 80–163, 561 |
+
+The NumPy versions are within 1 ulp from 10 000 points on, and within 7 ulp below.
+A call with 100 points takes 0.25 to 1.2 µs with numba and 1.1 to 7.2 µs with NumPy.
+
+### A whole fit
+
+`migrad` and `hesse` with a cheap model (a straight line, a normal distribution), time per fit in ms, Mac / Linux.
+
+| Fit | Points or bins | With numba | NumPy only |
 |---|---|---|---|
-| `chi2` | 10⁵ | 0.06–0.11 ms, 0 ulp | 0.11–0.16 ms, 121 ulp |
-| `chi2` | 10⁶ | 0.6–2.1 ms, 0 ulp | 1.1–3.0 ms, 69 ulp |
-| `poisson_chi2` | 10⁶ | 6.3–14 ms, 0 ulp | 6.7–14 ms, 21630 ulp |
-| `_unbinned_nll` | 10⁶ | 8–27 ms, 0 ulp | 57–66 ms, 265 ulp |
+| `LeastSquares` | 100 | 0.15 / 0.17 | 0.20 / 0.21 |
+| `LeastSquares`, soft L1 | 100 | 0.22 / 0.25 | 0.41 / 0.42 |
+| `BinnedNLL` | 100 | 0.34 / 0.42 | 0.52 / 0.65 |
+| `ExtendedBinnedNLL` | 100 | 0.45 / 0.58 | 0.76 / 0.97 |
+| `LeastSquares` | 1000 | 0.21 / 0.26 | 0.23 / 0.28 |
+| `BinnedNLL` | 1000 | 0.83 / 1.08 | 1.01 / 1.22 |
+| `LeastSquares` | 100 000 | 8.0 / 31 | 4.7 / 21 |
+| `LeastSquares`, soft L1 | 100 000 | 22 / 54 | 22 / 54 |
+| `BinnedNLL` | 100 000 | 72 / 92 | 66 / 86 |
+| `ExtendedBinnedNLL` | 100 000 | 112 / 146 | 102 / 141 |
 
-With 1000 points the numba versions are 1.3 to 2 times faster (0.001 to 0.010 ms) and 1 to 7 ulp off, except
-`_unbinned_nll` on Linux, which is slower there as well.
+The number of function calls is the same in all fits but one: `LeastSquares` with 100 000 points needs 50 calls
+with numba and 46 with NumPy, on both machines.
+
+### Start of the process
+
+| Step | With numba | NumPy only |
+|---|---|---|
+| `import iminuit.cost` | 349 ms / 85 ms | 23 ms / 7 ms |
+| First call of the four functions, compiled code already in numba's cache | 302 ms / 119 ms | 0.1 ms |
+| First call on the very first run, which compiles (Mac) | 1.7 s | |
+
+numba costs 0.2 to 0.65 s per process and saves 0.04 to 0.4 ms per small fit.
+A process recovers the start after roughly 500 to 13 000 small fits.
+
+### Why the jitted versions are less precise
+
 The terms are identical in both versions, and a plain loop over the NumPy terms gives the same result as numba.
-`poisson_chi2` is so far off because every bin has the same expectation in this test: a few term values repeat, and
-the rounding of a plain loop then adds up instead of averaging out.
+In a first test every bin of `poisson_chi2` had the same expectation, and the numba result was 21 630 ulp off for a
+million bins: a few term values repeat, and the rounding of a plain loop then adds up instead of averaging out.
 An absolute error of 3·10⁻⁶ on a chi-square of a million still does no harm.
+The jitted `_unbinned_nll`, which #1175 removes, took 57 to 66 ms for a million events against 8 to 27 ms for the
+NumPy version, and was 265 ulp off.
 
 ## What other projects do
 
@@ -97,13 +145,26 @@ An absolute error of 3·10⁻⁶ on a chi-square of a million still does no harm
 Compensated sums (Kahan, Neumaier) cost 4 to 7 operations per element and need a loop, so they are only available
 with a compiler. With numba they work only without `fastmath`, which iminuit does not set.
 
+## Where this is tracked in numba and NumPy
+
+| Where | What | State |
+|---|---|---|
+| [numba#2855](https://github.com/numba/numba/issues/2855) | First report that numba sums in a plain loop and is less precise than NumPy | Open since 2018 |
+| [numba#10412](https://github.com/numba/numba/issues/10412) | Request to follow NumPy (pairwise) and Python (Neumaier) in `sum` and `np.sum` | Open since January 2026, no comments |
+| [numba#10898](https://github.com/numba/numba/issues/10898) | A float `np.sum` is 4 to 5 times slower in numba than in NumPy | Open since October 2026. Two open pull requests cover parts of the speed; neither changes the order of the additions |
+| [numba#2869](https://github.com/numba/numba/pull/2869), [numba#3046](https://github.com/numba/numba/pull/3046) | Pairwise summation for numba | Not merged. The second was closed in 2023 as abandoned |
+| [numba#8485](https://github.com/numba/numba/issues/8485) | `math.fsum` inside jitted code | Open since 2022 |
+| [numpy#8786](https://github.com/numpy/numpy/issues/8786) | A compensated or exact sum for arrays (Kahan, Neumaier, `fsum`) | Open since 2017. In 2025 a maintainer called it a reasonable request and a new function the simplest way |
+| [numpy#14909](https://github.com/numpy/numpy/issues/14909) | Stable summation for `cumsum` | Open since 2019 |
+
 ## Suggestions
 
 1. **Merge [#1175](https://github.com/scikit-hep/iminuit/pull/1175) with the plain `np.sum`.** It is 40 to 250 times
    faster than the sort and as precise.
 2. **Optional: block sums plus `math.fsum`** (five lines) if an exactly rounded result is wanted. It needs terms of
    one sign to be reliable, which a sum of logarithms usually has. No fit result changes.
-3. **Separate topic: the numba paths.** Either sum with eight accumulators or Neumaier inside the jitted functions,
-   or use numba only for small arrays, where it is faster. This is where iminuit loses precision today.
+3. **Separate topic: the four remaining numba versions.** They are worth keeping for small arrays. A size limit in
+   their wrappers (numba below about 10 000 points, NumPy above) would keep that gain and give large arrays the
+   pairwise sum. A jitted sum of our own is not needed. The precision of `np.sum` inside numba is numba's to fix.
 4. **Separate idea: an offset option** as in RooFit and zfit. It is the only measure that makes the function value
    more precise than the last bit of a large total.
