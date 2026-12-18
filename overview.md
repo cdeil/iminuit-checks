@@ -1,6 +1,6 @@
 # Open pull requests and issues
 
-State of 2026-12-18, 15:30 CET, against `develop` at [`205f032`](https://github.com/scikit-hep/iminuit/commit/205f032e281e78df3ca6d7419de173d6b44fc429).
+State of 2026-12-18, 16:00 CET, against `develop` at [`205f032`](https://github.com/scikit-hep/iminuit/commit/205f032e281e78df3ca6d7419de173d6b44fc429).
 
 How this was checked: in the night before, `develop` at `6df89bf` passed 828 tests (macOS, Python 3.14) and had no ruff or mypy errors. The pull
 requests open then were merged into scratch copies of it, alone and all together (881 passing tests), and all changes by contributors were read.
@@ -59,6 +59,13 @@ A fix for Minuit2 was submitted on 2026-12-18 as [root-project/root#24707](https
 With it `hesse()` stays at 1.5, the minimizers start where they started before, the 14 standalone tests and 14 unit tests of Minuit2 pass on macOS and Linux, and iminuit passes its 828 tests.
 A value exactly on a limit is still evaluated slightly inside.
 An independent review of the fix found a regression for a start exactly on a limit; it is fixed and covered by a test.
+
+**The tests of ROOT fail with it (2026-12-18).** The full test suite had not been run before the pull request. Two RooFit
+tests fail on all platforms: one expects a parameter to come back bit for bit after a fit on empty data and gets
+2.0000000000000004 for 2, the other compares two ways of minimizing to 10⁻¹⁰ and now sees 10⁻⁹. Both come from the new
+formulas, which round differently in the outer half of the range, not only next to the limits. One of the new tests also
+fails on Intel macOS for very large internal values. The fix has to keep the old formulas bit for bit everywhere except
+in the narrow band next to a limit.
 
 ### Prepared and tested, not submitted
 
@@ -132,6 +139,12 @@ With the suggestions above, 9 more issues could be closed soon: [#1106](https://
 ## Status of the review in [#1192](https://github.com/scikit-hep/iminuit/issues/1192)
 
 Checked again on `develop`. The last 19 items were checked on 2026-12-18.
+
+**Where the 91 items stand on 2026-12-18:** 39 are marked as done in the issue. Of the other 52, 8 are done since
+(7 merged, 1 no longer happens), 16 are covered by 14 open pull requests, 7 are partly done and 21 are not started.
+Of those 21, 7 need a decision (28, 31, 37, 40, 59, and 47 and 48, which overlap a draft), and 14 are performance or
+cleanup without a wrong result (71–77, 79, 81–84, 90, 91). The issue cannot be closed yet; once the open pull requests
+are merged, the rest fits into a few small issues.
 
 - **Done:** 14 ([#1231](https://github.com/scikit-hep/iminuit/issues/1231)), 36 ([#1223](https://github.com/scikit-hep/iminuit/issues/1223)), 49–51 ([#1247](https://github.com/scikit-hep/iminuit/issues/1247)), 52 ([#1254](https://github.com/scikit-hep/iminuit/issues/1254)), 69 ([#1175](https://github.com/scikit-hep/iminuit/issues/1175)). Partly: 39 (static methods), 66 and 89 ([#1264](https://github.com/scikit-hep/iminuit/issues/1264)), 80 ([#1266](https://github.com/scikit-hep/iminuit/issues/1266)), 85 and 87 ([#1263](https://github.com/scikit-hep/iminuit/issues/1263), [#1264](https://github.com/scikit-hep/iminuit/issues/1264)), 86 (`super` and `yield from`).
 - **Covered by open pull requests:** 29 and 32 ([#1273](https://github.com/scikit-hep/iminuit/issues/1273)), 30 and 34 ([#1274](https://github.com/scikit-hep/iminuit/issues/1274)), 19 ([#1289](https://github.com/scikit-hep/iminuit/issues/1289)), 23 ([#1291](https://github.com/scikit-hep/iminuit/issues/1291)), 25 ([#1284](https://github.com/scikit-hep/iminuit/issues/1284)), 26 ([#1285](https://github.com/scikit-hep/iminuit/issues/1285)), 27 ([#1286](https://github.com/scikit-hep/iminuit/issues/1286)), 35 ([#1287](https://github.com/scikit-hep/iminuit/issues/1287)), 45 first half ([#1290](https://github.com/scikit-hep/iminuit/issues/1290)), 46 ([#1275](https://github.com/scikit-hep/iminuit/issues/1275)), 53 ([#1281](https://github.com/scikit-hep/iminuit/issues/1281)), 54 ([#1292](https://github.com/scikit-hep/iminuit/issues/1292)), 55 ([#1278](https://github.com/scikit-hep/iminuit/issues/1278)), 78 ([#1288](https://github.com/scikit-hep/iminuit/issues/1288)), 88 ([#1261](https://github.com/scikit-hep/iminuit/issues/1261)).
