@@ -43,10 +43,12 @@ A value exactly on a limit is still evaluated slightly inside.
 ### Prepared and tested, not submitted
 
 Local branches, each merged into today's `develop` and tested there (macOS, Python 3.14). "Fails without" is the number of
-tests that fail when the tests of the branch run without its change. They were written on 2026-12-14 and have not been read line by line again.
+tests that fail when the tests of the branch run without its change. Except for the first two, they were written on 2026-12-14 and have not been read line by line again.
 
 | Branch | Lines | What it does | Fails without | Passes with | Note |
 |---|---|---|---|---|---|
+| `qt-limits-before-fit` | +25 −4 | Qt widget: a changed limit applies before the fit that it triggers (item 46). Before, the fit used the old limit and the widget showed another value than `Minuit` held | 2 | 830 | New on 2026-12-18 |
+| `test-isolation` | +10 −13 | Tests: `mkdir(exist_ok=True)` for `tests/fig`, and `monkeypatch` in `test_progressbar_html` (item 55) | | 828 | Tests only. Running `test_draw.py` alone with 3 workers on a fresh checkout failed in 10 of 30 runs before and in 0 of 30 after |
 | `pdg-latex-preserve-sign` | +6 −3 | LaTeX output keeps the sign of minus infinity ([#1192](https://github.com/scikit-hep/iminuit/issues/1192) item 30) | 1 | 828 | |
 | `transactional-cost-mask` | +27 −3 | A failed `mask` assignment keeps the old mask (item 32) | 2 | 830 | After [#1242](https://github.com/scikit-hep/iminuit/pull/1242), same lines |
 | `warn-hesse-invalid-minimum` | +77 −5 | `hesse()` warns when it makes a valid minimum invalid ([#746](https://github.com/scikit-hep/iminuit/issues/746)) | 1 | 833 | |
@@ -96,7 +98,7 @@ Checked again on `develop`. The last 19 items were checked on 2026-12-18.
 
 - **Done:** 14 ([#1231](https://github.com/scikit-hep/iminuit/issues/1231)), 36 ([#1223](https://github.com/scikit-hep/iminuit/issues/1223)), 52 ([#1254](https://github.com/scikit-hep/iminuit/issues/1254)). Partly: 39 (static methods), 66 and 89 ([#1264](https://github.com/scikit-hep/iminuit/issues/1264)), 80 ([#1266](https://github.com/scikit-hep/iminuit/issues/1266)), 85 and 87 ([#1263](https://github.com/scikit-hep/iminuit/issues/1263), [#1264](https://github.com/scikit-hep/iminuit/issues/1264)), 86 (`super` and `yield from`).
 - **Covered by open pull requests:** 49–51 ([#1247](https://github.com/scikit-hep/iminuit/issues/1247)), 69 ([#1175](https://github.com/scikit-hep/iminuit/issues/1175)), 88 ([#1261](https://github.com/scikit-hep/iminuit/issues/1261)).
-- **Prepared in a local branch:** 30, 32, 53, see [above](#prepared-and-tested-not-submitted).
+- **Prepared in a local branch:** 30, 32, 46, 53, 55 (without the backend setting), see [above](#prepared-and-tested-not-submitted).
 - **No longer happen:** 33, and from 40 the name mismatch and the short mask.
 - **Performance, duplication or tidiness, no wrong result:** 71–76, 79, 82–84, 86, 89–91. Worth a pull request only where it is a few lines: unused names in the tests (83), the typo "covage" in the noxfile (84), four dict comprehensions (86), `minversion` of pytest and the stale `.gitignore` (91).
 - **Still happen:**
