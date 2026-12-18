@@ -24,23 +24,23 @@ Sizes are estimates of added plus removed lines, with tests. Inside a block the 
 | # | Pull request | Lines | Tested | Closes |
 |---|---|---:|---|---|
 | | **Fixes** | | | |
-| 1 | `hesse()` uses `precision` (branch `hesse-precision`) | 19 | yes | |
+| 1 | `hesse()` uses `precision`: merged as [#1271](https://github.com/scikit-hep/iminuit/issues/1271) | 19 | yes | |
 | 2 | Contour levels from the standard library, correct beyond 8 sigma | 50 | formula | |
 | 3 | Limits from annotations given as strings | 30 | no | |
 | 4 | Later: clear errors for the 6 asserts that users can hit | 90 | no | [#1192](https://github.com/scikit-hep/iminuit/issues/1192): 37, 40 |
-| 5 | `hesse()` warns when it makes a valid minimum invalid | 30 | no | [#746](https://github.com/scikit-hep/iminuit/issues/746) |
+| 5 | `hesse()` warns when it makes a valid minimum invalid (branch `warn-hesse-invalid-minimum`) | 82 | yes | [#746](https://github.com/scikit-hep/iminuit/issues/746) |
 | 6 | Keyword-only cost functions | 60 | no | [#981](https://github.com/scikit-hep/iminuit/issues/981) |
 | 7 | Small fixes in `util.py` | 80 | no | [#1192](https://github.com/scikit-hep/iminuit/issues/1192): 25, 26, 27, 34 |
-| 8 | Small fixes in the tables | 50 | no | [#1192](https://github.com/scikit-hep/iminuit/issues/1192): 30, 35 |
-| 9 | Small fixes in `cost.py` and `hesse()` | 60 | no | [#1192](https://github.com/scikit-hep/iminuit/issues/1192): 19, 32, 78 |
+| 8 | Small fixes in the tables. Item 30 is ready (branch `pdg-latex-preserve-sign`, 9 lines, tested) | 50 | partly | [#1192](https://github.com/scikit-hep/iminuit/issues/1192): 30, 35 |
+| 9 | Small fixes in `cost.py` and `hesse()`. Item 32 is ready (branch `transactional-cost-mask`, 30 lines, tested) | 60 | partly | [#1192](https://github.com/scikit-hep/iminuit/issues/1192): 19, 32, 78 |
 | | **Developer setup** | | | |
 | 10 | Contributor guide: submodule, uv first, nox without installation | 80 | commands | |
-| 11 | VS Code and clangd find all headers (branch `editor-headers`) | 25 | yes | |
+| 11 | VS Code and clangd find all headers: open as [#1267](https://github.com/scikit-hep/iminuit/issues/1267), a simpler variant is prepared | 25 | yes | |
 | 12 | Coverage settings move to `pyproject.toml` | 20 | no | |
-| 13 | No `setup-python` and no mold in all workflows (branch `ci-drop-mold`) | 38 | on macOS | |
+| 13 | No `setup-python` and no mold in all workflows: merged as [#1268](https://github.com/scikit-hep/iminuit/issues/1268) | 38 | on macOS | |
 | 14 | iOS: drop the Intel job and the settings without effect | 15 | no | |
 | | **Clean-up** | | | |
-| 15 | Delete `RConfigure.h` and `doc/root_version.py` (branch `remove-root-leftovers`) | 30 | yes | |
+| 15 | Delete `RConfigure.h` and `doc/root_version.py`: merged as [#1269](https://github.com/scikit-hep/iminuit/issues/1269) | 30 | yes | |
 | 16 | Drop code for old versions of matplotlib, SciPy and ipywidgets | 70 | partly | |
 | 17 | Pickling without memory tricks, in two parts | 2 × 95 | yes | |
 | 18 | Remove the old API, in three parts | 3 × 90 | no | [#1192](https://github.com/scikit-hep/iminuit/issues/1192): 28, 29, 81 |
@@ -56,7 +56,7 @@ Sizes are estimates of added plus removed lines, with tests. Inside a block the 
 | 26 | Type information for `_core` (generated file, longer) | 500 | partly | |
 | 27 | Pyrefly or ty instead of mypy | 60 | partly | [#1192](https://github.com/scikit-hep/iminuit/issues/1192): 66 |
 | | **Docs** | | | |
-| 28 | Local and global minima | 20 | | [#639](https://github.com/scikit-hep/iminuit/issues/639) |
+| 28 | Local and global minima (branch `docs-migrad-local-retries`) | 18 | docs only | [#639](https://github.com/scikit-hep/iminuit/issues/639) |
 | 29 | Repair `bench.py`, add the script for the plots | 100 | partly | |
 | 30 | New numbers on the benchmark page, note on threads | 60 | | [#718](https://github.com/scikit-hep/iminuit/issues/718) |
 

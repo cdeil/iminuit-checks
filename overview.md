@@ -1,76 +1,104 @@
 # Open pull requests and issues
 
-State of 2026-12-17, 17:00 CET, against `develop` at [`7bcfdfe`](https://github.com/scikit-hep/iminuit/commit/7bcfdfe30b84c3e8dd942f722bb955be6bb1df87).
+State of 2026-12-18, 02:00 CET, against `develop` at [`6df89bf`](https://github.com/scikit-hep/iminuit/commit/6df89bf8d3e621964c687aee655b9056ce147558).
 
-How this was checked: the candidates were merged into one scratch copy of `develop` with the new Minuit2 6.42. That gave no conflicts,
-884 passing tests (macOS, Python 3.14) and no ruff or mypy errors. Each one also passes alone. All changes by contributors were read.
+How this was checked: `develop` passes 828 tests (macOS, Python 3.14) and has no ruff or mypy errors. The open pull
+requests were merged into scratch copies of it, alone and all together (881 passing tests). All changes by contributors were read.
 
-## Pull requests: 16 open
+## Pull requests: 11 open
 
-Merged on 2026-12-17: [#1240](https://github.com/scikit-hep/iminuit/pull/1240), [#1268](https://github.com/scikit-hep/iminuit/pull/1268), [#1215](https://github.com/scikit-hep/iminuit/pull/1215), [#1254](https://github.com/scikit-hep/iminuit/pull/1254), [#1265](https://github.com/scikit-hep/iminuit/pull/1265), [#1259](https://github.com/scikit-hep/iminuit/pull/1259), [#1258](https://github.com/scikit-hep/iminuit/pull/1258), [#1223](https://github.com/scikit-hep/iminuit/pull/1223), [#1262](https://github.com/scikit-hep/iminuit/pull/1262).
+Merged on 2026-12-17 and in the night after: [#1240](https://github.com/scikit-hep/iminuit/pull/1240), [#1268](https://github.com/scikit-hep/iminuit/pull/1268), [#1215](https://github.com/scikit-hep/iminuit/pull/1215), [#1254](https://github.com/scikit-hep/iminuit/pull/1254), [#1265](https://github.com/scikit-hep/iminuit/pull/1265), [#1259](https://github.com/scikit-hep/iminuit/pull/1259), [#1258](https://github.com/scikit-hep/iminuit/pull/1258), [#1223](https://github.com/scikit-hep/iminuit/pull/1223), [#1262](https://github.com/scikit-hep/iminuit/pull/1262), [#1263](https://github.com/scikit-hep/iminuit/pull/1263), [#1266](https://github.com/scikit-hep/iminuit/pull/1266), [#1270](https://github.com/scikit-hep/iminuit/pull/1270), [#1269](https://github.com/scikit-hep/iminuit/pull/1269), [#1264](https://github.com/scikit-hep/iminuit/pull/1264), [#1271](https://github.com/scikit-hep/iminuit/pull/1271), [#1239](https://github.com/scikit-hep/iminuit/pull/1239), [#1231](https://github.com/scikit-hep/iminuit/pull/1231). That is 17.
 
 ### From contributors
 
 | PR | Lines | What it does | State | Next step |
 |---|---|---|---|---|
-| [#1224](https://github.com/scikit-hep/iminuit/pull/1224) | +69 −1 | `mask` works on multidimensional unbinned data | Approved on 2026-12-17 | Merge from 2026-12-18, if no other maintainer objects |
-| [#1231](https://github.com/scikit-hep/iminuit/pull/1231) | +52 −5 | `Template(method="asy")` with a parametric model | Approved on 2026-12-17 | Same |
-| [#1232](https://github.com/scikit-hep/iminuit/pull/1232) | +31 −1 | `use_pdf="approximate"` for multidimensional histograms | Approved on 2026-12-17 | Same |
-| [#1242](https://github.com/scikit-hep/iminuit/pull/1242) | +54 −3 | Pulls and `ndata` of masked 2D histograms | Test fails without the fix. CI is running | Review when CI is green |
-| [#1247](https://github.com/scikit-hep/iminuit/pull/1247) | +8 −5 | Repairs three tests that could not fail | CI is running | Review when CI is green |
-| [#1239](https://github.com/scikit-hep/iminuit/pull/1239) | +30 −0 | FAQ: errors near a parameter limit | Example and numbers checked. CI is running | Review when CI is green, then close [#1142](https://github.com/scikit-hep/iminuit/issues/1142) |
-| [#1260](https://github.com/scikit-hep/iminuit/pull/1260) (draft) | +54 −0 | Warns when a huge limit range moves the start value | Works for `migrad` and `simplex`. The example in [#1106](https://github.com/scikit-hep/iminuit/issues/1106) calls only `hesse()`: there 1.5 still becomes 954 without a warning | Check first whether this should be fixed in Minuit2 instead |
-| [#1175](https://github.com/scikit-hep/iminuit/pull/1175) (draft) | +5 −11 | No sorting before the sum in `UnbinnedNLL`, which makes [large fits 5 to 6 times faster](benchmarks.md#unbinned-fits-became-slower) | The author wants to return to it after the next release | Decide if it should go into this release |
+| [#1224](https://github.com/scikit-hep/iminuit/pull/1224) | +69 −1 | `mask` works on multidimensional unbinned data | Approved on 2026-12-17, CI green | Merge from the afternoon of 2026-12-18, if no other maintainer objects |
+| [#1232](https://github.com/scikit-hep/iminuit/pull/1232) | +31 −1 | `use_pdf="approximate"` for multidimensional histograms | Approved on 2026-12-17, CI green | Same |
+| [#1247](https://github.com/scikit-hep/iminuit/pull/1247) | +8 −5 | Repairs three tests that could not fail | Approved on 2026-12-17, CI green | Same |
+| [#1242](https://github.com/scikit-hep/iminuit/pull/1242) | +54 −3 | Pulls and `ndata` of masked 2D histograms | CI green, no review yet. Checked here: boolean masks in 2D and 3D fail in 12 of 12 cases on `develop` and in none with it | Review and approve |
+| [#1175](https://github.com/scikit-hep/iminuit/pull/1175) (draft) | +5 −11 | No sorting before the sum in `UnbinnedNLL`, which makes [large fits 5 to 6 times faster](benchmarks.md#unbinned-fits-became-slower) | Changes requested: is a more precise sum worth it? Measured in [summation.md](summation.md): `np.sum` is within one unit in the last place, the sort never helped | Merge as it is; treat the numba sums separately |
+| [#1260](https://github.com/scikit-hep/iminuit/pull/1260) (draft) | +54 −0 | Warns when a start value close to a limit is moved | On hold. The cause is in Minuit2, see [below](#the-moved-start-value-1106-and-1260) | Fix Minuit2 first, then decide what is left to warn about |
 | [#1216](https://github.com/scikit-hep/iminuit/pull/1216) | +65 −0 | Lazy imports | On hold: PySide6 breaks with the lazy imports of Python 3.15 | Wait for PySide6 |
 | [#1198](https://github.com/scikit-hep/iminuit/pull/1198) (draft) | +19 −24 | First slider move in the notebook widget | On hold by its author. Conflict in `ipywidget.py` | Wait |
-| [#1126](https://github.com/scikit-hep/iminuit/pull/1126) | +582 −26 | Custom integrators for PDFs | Conflict in `cost.py`. No answer since 2026-06-15 to the doubt that this belongs in the cost functions | Decide |
+| [#1126](https://github.com/scikit-hep/iminuit/pull/1126) | +582 −26 | Custom integrators for PDFs | Conflict in `cost.py`. No answer since 2026-06-15. On 2026-12-18 a maintainer wrote that the feature is wanted, but not in this form | Close the pull request, keep [#1115](https://github.com/scikit-hep/iminuit/issues/1115) open |
 
-### From this review, waiting for another maintainer
+### From this review
 
-| PR | Lines | What it does | State |
-|---|---|---|---|
-| [#1261](https://github.com/scikit-hep/iminuit/pull/1261) | +15 −33 | Python 3.11 or newer | One positive comment. CI is running again after an update |
-| [#1264](https://github.com/scikit-hep/iminuit/pull/1264) | +93 −28 | `py.typed` and corrected public type hints | Question about `UserBound` answered |
-| [#1266](https://github.com/scikit-hep/iminuit/pull/1266) | +0 −67 | Removes unused code | Keeps all asserts in use now, see below |
-| [#1263](https://github.com/scikit-hep/iminuit/pull/1263) | +29 −42 | More ruff rules | Open comment: one line became two in `_repr_html.py` |
-| [#1267](https://github.com/scikit-hep/iminuit/pull/1267) | +24 −1 | VS Code and clangd find the pybind11 headers | Open question: is there a better way? |
+| PR | Lines | What it does | State | Next step |
+|---|---|---|---|---|
+| [#1261](https://github.com/scikit-hep/iminuit/pull/1261) | +15 −33 | Python 3.11 or newer | One maintainer agrees, another slightly prefers it after the release | Merge right after the release |
+| [#1267](https://github.com/scikit-hep/iminuit/pull/1267) | +24 −1 | VS Code and clangd find the pybind11 headers | Review question: is there a less hacky way? | A simpler variant is prepared: no CMake code, the documented way of scikit-build-core (build without isolation into `build/`), one command in the contributor guide. clangd then reports no errors in all C++ files |
+
+### The moved start value: [#1106](https://github.com/scikit-hep/iminuit/issues/1106) and [#1260](https://github.com/scikit-hep/iminuit/pull/1260)
+
+Minuit2 maps every value that is closer than 1.5·10⁻⁸ of the range to a two-sided limit onto one point, 9.5·10⁻⁷ of the range inside.
+For the start of a minimizer this helps: without it `migrad` accepts a wrong minimum about twice as often (4.1–5.5 % instead of 2.4–2.8 % of 3000 random fits that start there).
+For everything else it is a bug: `hesse()` alone evaluates the function at 954 instead of 1.5 in the example of the issue, and `scipy()` reports a minimum at 0.00095 instead of 6·10⁻⁸.
+
+A fix for Minuit2 is prepared and tested, not submitted yet: the transformation keeps small distances to the limits, and only the minimizers move their start.
+With it `hesse()` stays at 1.5, the minimizers start where they started before, the 14 standalone tests and 14 unit tests of Minuit2 pass on macOS and Linux, and iminuit passes its 828 tests.
+A value exactly on a limit is still evaluated slightly inside.
+
+### Prepared and tested, not submitted
+
+Local branches, each merged into today's `develop` and tested there (macOS, Python 3.14). "Fails without" is the number of
+tests that fail when the tests of the branch run without its change. They were written on 2026-12-14 and have not been read line by line again.
+
+| Branch | Lines | What it does | Fails without | Passes with | Note |
+|---|---|---|---|---|---|
+| `pdg-latex-preserve-sign` | +6 −3 | LaTeX output keeps the sign of minus infinity ([#1192](https://github.com/scikit-hep/iminuit/issues/1192) item 30) | 1 | 828 | |
+| `transactional-cost-mask` | +27 −3 | A failed `mask` assignment keeps the old mask (item 32) | 2 | 830 | After [#1242](https://github.com/scikit-hep/iminuit/pull/1242), same lines |
+| `warn-hesse-invalid-minimum` | +77 −5 | `hesse()` warns when it makes a valid minimum invalid ([#746](https://github.com/scikit-hep/iminuit/issues/746)) | 1 | 833 | |
+| `unbinned-mask-layout` | +10 −2 | Masked multidimensional data stays C-contiguous. With [#1224](https://github.com/scikit-hep/iminuit/pull/1224) alone, `data[..., mask]` turns C-ordered data into Fortran order, while Fortran-ordered data needs no conversion | 20 | 876 | On top of [#1224](https://github.com/scikit-hep/iminuit/issues/1224): suggest it there or send it after the merge |
+| `extended-unbinned-empty-gradient` | +9 −1 | Gradient of `ExtendedUnbinnedNLL` when the mask leaves no events (division by zero today) | 4 | 876 | On top of the previous one |
+| `asy-zero-prediction` | +25 −1 | `Template(method="asy")`: bins with zero expectation | 3 | 831 | Follow-up to [#1231](https://github.com/scikit-hep/iminuit/pull/1231), which is merged |
+| `asy-parametric-zero-mean` | +49 −1 | `Template(method="asy")`: clear error for a zero mean in a purely parametric model | 3 | 833 | Same |
+| `docs-migrad-local-retries` | +10 −8 | Docstring: `migrad` searches locally ([#639](https://github.com/scikit-hep/iminuit/issues/639)) | | 828 | Docs only |
+| `docs-hesse-validity` | +7 | Docstring: `hesse()` can change the validity | | 828 | Docs only, goes with the warning |
+| `docs-wide-parameter-limits` | +13 | FAQ: effect of very wide limits | | 828 | Docs only. Revise after the Minuit2 fix |
+| `docs-custom-bin-integration` | +41 | FAQ: own integration over bins | | 828 | Docs only |
+| `audit-cost-tests` | +17 −9 | Tests that could not fail (item 53) | | 828 | Tests only |
+| `minos-gradient-delta` | +6 −1 | Checks the gradient calls in MINOS | | 828 | Tests only, on top of [#1247](https://github.com/scikit-hep/iminuit/pull/1247) |
+
+Four older branches need a rebase before they can be judged (`partial-signature`, `covariance-cast-check`, `validate-covariance-cast`, `observe-python-g2-callback`).
 
 ### Asserts: later, in their own pull requests
 
-Asserts in the library are handled separately and later. [#1266](https://github.com/scikit-hep/iminuit/pull/1266) no longer touches any that are in use. Details are in [ideas](ideas.md#3-no-assert-in-library-code).
+Asserts in the library are handled separately and later. Details are in [ideas](ideas.md#3-no-assert-in-library-code).
 
-## Issues: 17 open
+## Issues: 16 open
 
 | Issue | Opened | Topic | Assessment | Next step |
 |---|---|---|---|---|
-| [#1257](https://github.com/scikit-hep/iminuit/issues/1257) | 2026-12-15 | Release planning | Active | Release after the merges above plus [#1175](https://github.com/scikit-hep/iminuit/issues/1175) |
-| [#1250](https://github.com/scikit-hep/iminuit/issues/1250) | 2026-12-13 | `TypeError` with `hessian` but without `g2` | Fixed by [#1215](https://github.com/scikit-hep/iminuit/issues/1215): the example in the issue works on `develop` | Closes with a test (branch `test-hessian-without-g2`) |
+| [#1257](https://github.com/scikit-hep/iminuit/issues/1257) | 2026-12-15 | Release planning | Active. Open point: a change of `pyproject.toml` starts the full wheel build with more than 50 jobs | Release after the approved pull requests and [#1175](https://github.com/scikit-hep/iminuit/issues/1175) |
 | [#1243](https://github.com/scikit-hep/iminuit/issues/1243) | 2026-12-06 | Analytic gradient for `cost.Template` | Good proposal with derivation and numbers (up to 5 times fewer calls). `Template` is the only cost function without a gradient | Invite a pull request |
-| [#1192](https://github.com/scikit-hep/iminuit/issues/1192) | 2026-09-08 | Review with 91 items | Still useful, see [below](#status-of-the-review-in-1192) | Update the checkboxes, work through the small ones |
-| [#1142](https://github.com/scikit-hep/iminuit/issues/1142) | 2026-07-01 | Small HESSE errors near a limit | Expected behaviour: HESSE describes the shape at the minimum, not the allowed range. MINOS is the right tool | Merge [#1239](https://github.com/scikit-hep/iminuit/issues/1239), link it, close |
-| [#1115](https://github.com/scikit-hep/iminuit/issues/1115) | 2025-10-30 | Custom integrator | Depends on the decision on [#1126](https://github.com/scikit-hep/iminuit/issues/1126) | Decide together |
-| [#1106](https://github.com/scikit-hep/iminuit/issues/1106) | 2025-08-26 | Huge limits move the start value | Confirmed. Comes from the variable transformation in Minuit2 | Check whether it can be fixed in Minuit2, see [#1260](https://github.com/scikit-hep/iminuit/pull/1260) |
+| [#1192](https://github.com/scikit-hep/iminuit/issues/1192) | 2026-09-08 | Review with 91 items | Still useful. All items are checked again now, see [below](#status-of-the-review-in-1192) | Update the checkboxes, work through the small ones |
+| [#1142](https://github.com/scikit-hep/iminuit/issues/1142) | 2026-07-01 | Small HESSE errors near a limit | Expected behaviour. The FAQ entry from [#1239](https://github.com/scikit-hep/iminuit/issues/1239) is merged | Link the FAQ entry, close |
+| [#1115](https://github.com/scikit-hep/iminuit/issues/1115) | 2025-10-30 | Custom integrator | A maintainer wants the feature, but not as in [#1126](https://github.com/scikit-hep/iminuit/issues/1126) | Keep open, close the pull request |
+| [#1106](https://github.com/scikit-hep/iminuit/issues/1106) | 2025-08-26 | Huge limits move the start value | Confirmed. Comes from the variable transformation in Minuit2. A user wrote that the value should never move | Fix in Minuit2 is [prepared](#the-moved-start-value-1106-and-1260) |
 | [#1041](https://github.com/scikit-hep/iminuit/issues/1041) | 2024-09-21 | Default `use_simplex=True` changed results | Answered in 2024, the default is there to stay | Close |
 | [#982](https://github.com/scikit-hep/iminuit/issues/982) | 2024-04-05 | Arrays of different sizes as arguments | Still not possible. The discussion ended with "not a good fit" | Close, with a short FAQ example on packing parameters into one array |
 | [#981](https://github.com/scikit-hep/iminuit/issues/981) | 2024-04-02 | Keyword-only cost functions | Still fails: `def cost(*, a, b)` gives "a is not one of the parameters []" | Small feature (about 60 lines), or at least a clearer message |
-| [#746](https://github.com/scikit-hep/iminuit/issues/746) | 2022-04-05 | `hesse()` can make a valid minimum invalid | Still happens, but only with strategy 0: 23 of 1497 random fits, and none of 1499 with the default strategy | Small pull request: warn and suggest another `migrad()` |
+| [#746](https://github.com/scikit-hep/iminuit/issues/746) | 2022-04-05 | `hesse()` can make a valid minimum invalid | Still happens, but only with strategy 0: 23 of 1497 random fits, and none of 1499 with the default strategy | Branch `warn-hesse-invalid-minimum` is ready: warn and suggest another `migrad()` |
 | [#718](https://github.com/scikit-hep/iminuit/issues/718) | 2022-03-03 | Parallel computation | Documented on the benchmark page; works with numba | Add the [note on threads](benchmarks.md#parallel-fits), then close |
 | [#695](https://github.com/scikit-hep/iminuit/issues/695) | 2021-10-25 | Tutorial on MCMC | No activity since 2021 | Close unless somebody wants to write it |
-| [#661](https://github.com/scikit-hep/iminuit/issues/661) | 2021-06-04 | Global Bayesian optimization | No activity since 2021. Any minimizer can be combined with iminuit, see the tutorial "Using external minimizers" | Close |
-| [#660](https://github.com/scikit-hep/iminuit/issues/660) | 2021-06-04 | nlopt | Same as [#661](https://github.com/scikit-hep/iminuit/issues/661) | Close |
-| [#639](https://github.com/scikit-hep/iminuit/issues/639) | 2021-04-09 | Document local and global minima | Still missing: the word "global" appears nowhere in the docs | Small docs pull request (about 15 lines), then close |
+| [#661](https://github.com/scikit-hep/iminuit/issues/661) | 2021-06-04 | Global Bayesian optimization | Asked again on 2026-12-18. First answer: no features that no user asked for | Close if nobody objects |
+| [#660](https://github.com/scikit-hep/iminuit/issues/660) | 2021-06-04 | nlopt | Same as [#661](https://github.com/scikit-hep/iminuit/issues/661). An interface to register minimizers was suggested as the alternative | Close if nobody objects |
+| [#639](https://github.com/scikit-hep/iminuit/issues/639) | 2021-04-09 | Document local and global minima | Still missing: the word "global" appears nowhere in the docs | Branch `docs-migrad-local-retries` is ready, then close |
 | [#309](https://github.com/scikit-hep/iminuit/issues/309) | 2018-09-11 | JOSS paper | No activity since 2021 | Decide: write it or close |
 
-With the suggestions above, 12 issues could be closed soon: [#1250](https://github.com/scikit-hep/iminuit/issues/1250), [#1142](https://github.com/scikit-hep/iminuit/issues/1142), [#1106](https://github.com/scikit-hep/iminuit/issues/1106), [#1041](https://github.com/scikit-hep/iminuit/issues/1041), [#982](https://github.com/scikit-hep/iminuit/issues/982), [#981](https://github.com/scikit-hep/iminuit/issues/981), [#746](https://github.com/scikit-hep/iminuit/issues/746), [#718](https://github.com/scikit-hep/iminuit/issues/718), [#661](https://github.com/scikit-hep/iminuit/issues/661), [#660](https://github.com/scikit-hep/iminuit/issues/660), [#695](https://github.com/scikit-hep/iminuit/issues/695) and [#639](https://github.com/scikit-hep/iminuit/issues/639).
+With the suggestions above, 11 issues could be closed soon: [#1142](https://github.com/scikit-hep/iminuit/issues/1142), [#1106](https://github.com/scikit-hep/iminuit/issues/1106), [#1041](https://github.com/scikit-hep/iminuit/issues/1041), [#982](https://github.com/scikit-hep/iminuit/issues/982), [#981](https://github.com/scikit-hep/iminuit/issues/981), [#746](https://github.com/scikit-hep/iminuit/issues/746), [#718](https://github.com/scikit-hep/iminuit/issues/718), [#661](https://github.com/scikit-hep/iminuit/issues/661), [#660](https://github.com/scikit-hep/iminuit/issues/660), [#695](https://github.com/scikit-hep/iminuit/issues/695) and [#639](https://github.com/scikit-hep/iminuit/issues/639). [#1250](https://github.com/scikit-hep/iminuit/issues/1250) was closed on 2026-12-17.
 
 ## Status of the review in [#1192](https://github.com/scikit-hep/iminuit/issues/1192)
 
-Checked again on `develop`.
+Checked again on `develop`. The last 19 items were checked on 2026-12-18.
 
-- **Done:** 36 ([#1223](https://github.com/scikit-hep/iminuit/issues/1223)), 52 ([#1254](https://github.com/scikit-hep/iminuit/issues/1254))
-- **Covered by open pull requests:** 14 ([#1231](https://github.com/scikit-hep/iminuit/issues/1231)), 49–51 ([#1247](https://github.com/scikit-hep/iminuit/issues/1247)), 69 ([#1175](https://github.com/scikit-hep/iminuit/issues/1175)), 88 ([#1261](https://github.com/scikit-hep/iminuit/issues/1261)). Partly: 66 ([#1264](https://github.com/scikit-hep/iminuit/issues/1264)), 80 ([#1266](https://github.com/scikit-hep/iminuit/issues/1266)), 85 and 87 ([#1263](https://github.com/scikit-hep/iminuit/issues/1263), [#1264](https://github.com/scikit-hep/iminuit/issues/1264)).
+- **Done:** 14 ([#1231](https://github.com/scikit-hep/iminuit/issues/1231)), 36 ([#1223](https://github.com/scikit-hep/iminuit/issues/1223)), 52 ([#1254](https://github.com/scikit-hep/iminuit/issues/1254)). Partly: 39 (static methods), 66 and 89 ([#1264](https://github.com/scikit-hep/iminuit/issues/1264)), 80 ([#1266](https://github.com/scikit-hep/iminuit/issues/1266)), 85 and 87 ([#1263](https://github.com/scikit-hep/iminuit/issues/1263), [#1264](https://github.com/scikit-hep/iminuit/issues/1264)), 86 (`super` and `yield from`).
+- **Covered by open pull requests:** 49–51 ([#1247](https://github.com/scikit-hep/iminuit/issues/1247)), 69 ([#1175](https://github.com/scikit-hep/iminuit/issues/1175)), 88 ([#1261](https://github.com/scikit-hep/iminuit/issues/1261)).
+- **Prepared in a local branch:** 30, 32, 53, see [above](#prepared-and-tested-not-submitted).
 - **No longer happen:** 33, and from 40 the name mismatch and the short mask.
-- **Not checked again:** 39, 46–48, 55, 71–76, 79, 82–84, 86, 89–91.
+- **Performance, duplication or tidiness, no wrong result:** 71–76, 79, 82–84, 86, 89–91. Worth a pull request only where it is a few lines: unused names in the tests (83), the typo "covage" in the noxfile (84), four dict comprehensions (86), `minversion` of pytest and the stale `.gitignore` (91).
 - **Still happen:**
 
 | Item | Problem | Size |
@@ -88,8 +116,13 @@ Checked again on `develop`.
 | 34 | Log spacing detection still warns for a single point | small |
 | 35 | Parameter names are not escaped in HTML | small |
 | 37, 40 | Assertion errors that users can trigger, see [ideas](ideas.md#3-no-assert-in-library-code) | medium |
+| 39 | `print_level` is per thread: set in the main thread, a worker thread reads 0 and prints nothing | docstring, or a design decision |
 | 45 | The step of the interactive widgets ignores the value | small |
+| 46 | Qt widget: changing the minimum or maximum fits before the limits are updated. The fit saw the old limits, and the value shown differs from the one in `Minuit` | small (about 12 lines and a test) |
+| 47 | Qt widget never closes its figure (5 widgets leave 5 figures). The notebook widget never clears the axes on backends other than inline | small. Overlaps [#1198](https://github.com/scikit-hep/iminuit/pull/1198) |
+| 48 | Warnings during a redraw escape and repeat on every redraw | small. Overlaps [#1198](https://github.com/scikit-hep/iminuit/pull/1198) |
 | 53 | One test compares without `assert`, another tests the wrong class | small |
 | 54 | `test_without_numba.py` right before `test_LeastSquares_pickle` breaks the second test | small |
+| 55 | Tests: `mkdir` without `exist_ok` fails in 5 of 40 parallel runs of `test_draw.py`; a monkeypatch is not restored; the backend is set at import | small, tests only |
 | 59 | `nox` needs the network to start | small |
 | 78 | Cost functions have a `__dict__` although they define `__slots__` | small |
