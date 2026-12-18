@@ -39,6 +39,7 @@ For everything else it is a bug: `hesse()` alone evaluates the function at 954 i
 A fix for Minuit2 is prepared and tested, not submitted yet: the transformation keeps small distances to the limits, and only the minimizers move their start.
 With it `hesse()` stays at 1.5, the minimizers start where they started before, the 14 standalone tests and 14 unit tests of Minuit2 pass on macOS and Linux, and iminuit passes its 828 tests.
 A value exactly on a limit is still evaluated slightly inside.
+An independent review of the fix found a regression for a start exactly on a limit; it is fixed and covered by a test.
 
 ### Prepared and tested, not submitted
 
