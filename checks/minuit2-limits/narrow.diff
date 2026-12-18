@@ -1,0 +1,53 @@
+--- master/math/minuit2/src/MnParameterTransformation.cxx	2026-12-17 22:39:50
++++ narrow/math/minuit2/src/MnParameterTransformation.cxx	2026-12-18 15:29:37
+@@ -33,12 +33,23 @@
+    return (squared == 0. && std::signbit(squared)) ? 0. : squared;
+ }
+ 
++// Width of the band next to a two-sided limit, for the default precision. Ext2int uses the same band.
++const double kDefaultEps2 = MnMachinePrecision().Eps2();
++
+ } // namespace
+ 
+ long double SinParameterTransformation::Int2ext(long double Value, long double Upper, long double Lower) const
+ {
+    // transformation from  to internal (unlimited) to external values (limited by Lower/Upper )
+-   return Lower + 0.5 * (Upper - Lower) * (std::sin(Value) + 1.);
++   const long double sine = std::sin(Value);
++   if (sine * sine > 1. - kDefaultEps2) {
++      // Next to a limit, sin(x) + 1 loses the distance to the limit to rounding.
++      // Use 1 - |sin(x)| = cos^2(x) / (1 + |sin(x)|) there.
++      const long double cosine = std::cos(Value);
++      const long double distance = 0.5 * (Upper - Lower) * cosine * cosine / (1. + std::fabs(sine));
++      return sine < 0. ? Lower + distance : Upper - distance;
++   }
++   return Lower + 0.5 * (Upper - Lower) * (sine + 1.);
+ }
+ 
+ long double SinParameterTransformation::Ext2int(long double Value, long double Upper, long double Lower,
+@@ -55,18 +66,14 @@
+    long double yy = 2. * (Value - Lower) / (Upper - Lower) - 1.;
+    long double yy2 = yy * yy;
+    if (yy2 > (1. - prec.Eps2())) {
+-      if (yy < 0.) {
+-         // Lower limit
+-         //       std::cout<<"SinParameterTransformation warning: is at its Lower allowed limit. "<<Value<<std::endl;
+-         return vlimlo;
+-      } else {
+-         // Upper limit
+-         //       std::cout<<"SinParameterTransformation warning: is at its Upper allowed limit."<<std::endl;
+-         return vlimhi;
+-      }
+-   } else {
+-      return std::asin(yy);
++      // Next to a limit. On or outside the limit return a point slightly inside, because the derivative of the
++      // transformation vanishes at the limits. Inside, keep the distance d to the limit with
++      // asin(1 - 2 d) = pi/2 - 2 asin(sqrt(d)).
++      if (yy < 0.)
++         return Value > Lower ? 2. * std::asin(std::sqrt((Value - Lower) / (Upper - Lower))) - piby2 : vlimlo;
++      return Value < Upper ? piby2 - 2. * std::asin(std::sqrt((Upper - Value) / (Upper - Lower))) : vlimhi;
+    }
++   return std::asin(yy);
+ }
+ 
+ long double SinParameterTransformation::DInt2Ext(long double Value, long double Upper, long double Lower) const

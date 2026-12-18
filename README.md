@@ -12,6 +12,8 @@ These are working notes, not an official document of the project. Nothing in her
 | [summation.md](summation.md) | How precise the sums in the cost functions are, and what other projects do |
 | [slots-downstream.md](slots-downstream.md) | Would four cost functions without an instance `__dict__` break users? A check of 245 repositories |
 | [module-hiding.md](module-hiding.md) | Why the tests hide modules, whether that can go, and a simpler way |
+| [minuit2-limits.md](minuit2-limits.md) | The Minuit2 limits fix: why the ROOT tests fail with it and which way to go |
+| [code-notes.md](code-notes.md) | Seventeen questions from reading the code, each with an answer |
 | [checks/](checks), [data/](data) | Scripts and timings behind the statements |
 
 ## In short

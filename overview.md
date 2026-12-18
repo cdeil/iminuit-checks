@@ -65,7 +65,7 @@ tests fail on all platforms: one expects a parameter to come back bit for bit af
 2.0000000000000004 for 2, the other compares two ways of minimizing to 10⁻¹⁰ and now sees 10⁻⁹. Both come from the new
 formulas, which round differently in the outer half of the range, not only next to the limits. One of the new tests also
 fails on Intel macOS for very large internal values. The fix has to keep the old formulas bit for bit everywhere except
-in the narrow band next to a limit.
+in the narrow band next to a limit. The evaluation, with a prototype of that narrow fix, is in [minuit2-limits.md](minuit2-limits.md).
 
 ### Prepared and tested, not submitted
 
