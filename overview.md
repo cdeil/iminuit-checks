@@ -1,6 +1,6 @@
 # Open pull requests and issues
 
-State of 2026-12-18, 13:30 CET, against `develop` at [`205f032`](https://github.com/scikit-hep/iminuit/commit/205f032e281e78df3ca6d7419de173d6b44fc429).
+State of 2026-12-18, 15:00 CET, against `develop` at [`205f032`](https://github.com/scikit-hep/iminuit/commit/205f032e281e78df3ca6d7419de173d6b44fc429).
 
 How this was checked: in the night before, `develop` at `6df89bf` passed 828 tests (macOS, Python 3.14) and had no ruff or mypy errors. The pull
 requests open then were merged into scratch copies of it, alone and all together (881 passing tests), and all changes by contributors were read.
@@ -72,7 +72,23 @@ tests that fail when the tests of the branch run without its change. Except for 
 
 Four older branches need a rebase before they can be judged (`partial-signature`, `covariance-cast-check`, `validate-covariance-cast`, `observe-python-g2-callback`).
 
-**Next candidates (2026-12-18), tested on `205f032`:** `minos-gradient-delta` and `audit-cost-tests` (tests only, 877 pass), `docs-custom-bin-integration` (the example runs and gives 100.169 against 100.170 with the exact integral; an answer to [#1115](https://github.com/scikit-hep/iminuit/issues/1115) without new code), and `warn-hesse-invalid-minimum` (882 pass, 1 test fails without the change; the existing `test_non_invertible` should then expect the new warning).
+**Pushed and ready to submit (2026-12-18):** `minos-gradient-delta`, `audit-cost-tests`, `docs-custom-bin-integration` and `warn-hesse-invalid-minimum`, which now also adapts the existing test that triggers the new warning (882 pass).
+
+**Nine more fixes for [#1192](https://github.com/scikit-hep/iminuit/issues/1192), prepared on 2026-12-18.** One local branch per fix, each with a test that fails without it:
+
+| Item | Branch | Lines | What it fixes |
+|---|---|---|---|
+| 19 | `hesse-edm-goal` | +32 −2 | `hesse()` computes the EDM goal from the current `tol` and `errordef` |
+| 23 | `pickle-fmin-g2` | +25 −3 | Pickling a `FunctionMinimum` keeps `g2` (C++) |
+| 25 | `limits-none` | +18 −1 | `m.limits = None` removes all limits |
+| 26 | `error-heuristic-value` | +16 −1 | A rejected error is replaced as for a new `Minuit` object |
+| 27 | `docstring-var-keyword` | +15 | `**kwargs` in a docstring signature is no parameter |
+| 35 | `html-escape-names` | +23 −3 | Parameter names are escaped in HTML |
+| 45, first half | `widget-step-from-value` | +17 −1 | Without limits, the widget step is 1 % of the value |
+| 54 | `hide-modules-restore` | +29 | `hide_modules` restores the reloaded module, so the tests no longer depend on their order |
+| 78 | `masked-cost-slots` | +22 | Four cost functions lose their instance `__dict__` |
+
+All nine merge without conflict together with the open pull requests [#1242](https://github.com/scikit-hep/iminuit/pull/1242) and [#1273](https://github.com/scikit-hep/iminuit/pull/1273) to [#1279](https://github.com/scikit-hep/iminuit/pull/1279) and the four branches above; that combination passes 915 tests and ruff.
 
 ### Asserts: later, in their own pull requests
 
@@ -106,33 +122,33 @@ Checked again on `develop`. The last 19 items were checked on 2026-12-18.
 
 - **Done:** 14 ([#1231](https://github.com/scikit-hep/iminuit/issues/1231)), 36 ([#1223](https://github.com/scikit-hep/iminuit/issues/1223)), 49–51 ([#1247](https://github.com/scikit-hep/iminuit/issues/1247)), 52 ([#1254](https://github.com/scikit-hep/iminuit/issues/1254)), 69 ([#1175](https://github.com/scikit-hep/iminuit/issues/1175)). Partly: 39 (static methods), 66 and 89 ([#1264](https://github.com/scikit-hep/iminuit/issues/1264)), 80 ([#1266](https://github.com/scikit-hep/iminuit/issues/1266)), 85 and 87 ([#1263](https://github.com/scikit-hep/iminuit/issues/1263), [#1264](https://github.com/scikit-hep/iminuit/issues/1264)), 86 (`super` and `yield from`).
 - **Covered by open pull requests:** 29 and 32 ([#1273](https://github.com/scikit-hep/iminuit/issues/1273)), 30 and 34 ([#1274](https://github.com/scikit-hep/iminuit/issues/1274)), 46 ([#1275](https://github.com/scikit-hep/iminuit/issues/1275)), 55 ([#1278](https://github.com/scikit-hep/iminuit/issues/1278)), 88 ([#1261](https://github.com/scikit-hep/iminuit/issues/1261)).
-- **Prepared in a local branch:** 53, see [above](#prepared-and-tested-not-submitted).
+- **Prepared in a local branch:** 19, 23, 25, 26, 27, 35, 45 (first half), 53, 54, 78, see [above](#prepared-and-tested-not-submitted).
 - **No longer happen:** 33, and from 40 the name mismatch and the short mask.
 - **Performance, duplication or tidiness, no wrong result:** 71–76, 79, 82–84, 86, 89–91. Worth a pull request only where it is a few lines: unused names in the tests (83), the typo "covage" in the noxfile (84), four dict comprehensions (86), `minversion` of pytest and the stale `.gitignore` (91).
 - **Still happen:**
 
 | Item | Problem | Size |
 |---|---|---|
-| 19 | `hesse()` keeps the old EDM goal after `tol` changes | small |
-| 23 | Pickling a `FunctionMinimum` loses `g2` | small |
-| 25 | `m.limits = None` raises `TypeError` | small |
-| 26 | A rejected error of 0 is replaced without looking at the parameter value | small |
-| 27 | The docstring parser returns `**kwargs` as a parameter | small |
+| 19 | `hesse()` keeps the old EDM goal after `tol` changes | branch `hesse-edm-goal` |
+| 23 | Pickling a `FunctionMinimum` loses `g2` | branch `pickle-fmin-g2` |
+| 25 | `m.limits = None` raises `TypeError` | branch `limits-none` |
+| 26 | A rejected error of 0 is replaced without looking at the parameter value | branch `error-heuristic-value` |
+| 27 | The docstring parser returns `**kwargs` as a parameter | branch `docstring-var-keyword` |
 | 28 | A deprecated keyword silently overrides the new one | goes away with the [deprecated API](ideas.md#1-remove-old-api) |
 | 29 | Version "2.30" counts as older than "2.30.0" | open pull request [#1273](https://github.com/scikit-hep/iminuit/pull/1273) |
 | 30 | LaTeX output shows minus infinity without the sign | open pull request [#1274](https://github.com/scikit-hep/iminuit/pull/1274) |
 | 31 | `pdg_format(1, 0.3549)` gives `1.0 ± 0.4`, not `1.00 ± 0.35` | check the PDG rule first |
 | 32 | A failed `mask` assignment leaves the bad mask in place | open pull request [#1273](https://github.com/scikit-hep/iminuit/pull/1273) |
 | 34 | Log spacing detection still warns for a single point | open pull request [#1274](https://github.com/scikit-hep/iminuit/pull/1274) |
-| 35 | Parameter names are not escaped in HTML | small |
+| 35 | Parameter names are not escaped in HTML | branch `html-escape-names` |
 | 37, 40 | Assertion errors that users can trigger, see [ideas](ideas.md#3-no-assert-in-library-code) | medium |
 | 39 | `print_level` is per thread: set in the main thread, a worker thread reads 0 and prints nothing | docstring, or a design decision |
-| 45 | The step of the interactive widgets ignores the value | small |
+| 45 | The step of the interactive widgets ignores the value | branch `widget-step-from-value`. The rounded min/max boxes of the notebook widget are left for after [#1198](https://github.com/scikit-hep/iminuit/pull/1198) |
 | 46 | Qt widget: changing the minimum or maximum fits before the limits are updated. The fit saw the old limits, and the value shown differs from the one in `Minuit` | small (about 12 lines and a test) |
 | 47 | Qt widget never closes its figure (5 widgets leave 5 figures). The notebook widget never clears the axes on backends other than inline | small. Overlaps [#1198](https://github.com/scikit-hep/iminuit/pull/1198) |
 | 48 | Warnings during a redraw escape and repeat on every redraw | small. Overlaps [#1198](https://github.com/scikit-hep/iminuit/pull/1198) |
 | 53 | One test compares without `assert`, another tests the wrong class | small |
-| 54 | `test_without_numba.py` right before `test_LeastSquares_pickle` breaks the second test | small |
+| 54 | `test_without_numba.py` right before `test_LeastSquares_pickle` breaks the second test | branch `hide-modules-restore` |
 | 55 | Tests: `mkdir` without `exist_ok` fails in 5 of 40 parallel runs of `test_draw.py`; a monkeypatch is not restored; the backend is set at import | small, tests only |
 | 59 | `nox` needs the network to start | small |
-| 78 | Cost functions have a `__dict__` although they define `__slots__` | small |
+| 78 | Cost functions have a `__dict__` although they define `__slots__` | branch `masked-cost-slots` |
