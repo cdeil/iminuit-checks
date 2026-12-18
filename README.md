@@ -18,10 +18,10 @@ These are working notes, not an official document of the project. Nothing in her
 
 ## In short
 
-- **28 pull requests are open, 8 of them from contributors.** 21 were merged since 2026-12-17, and 18 small ones from this review were opened on 2026-12-18. What each one waits for: [overview](overview.md#from-contributors).
+- **31 pull requests are open, 8 of them from contributors.** 21 were merged since 2026-12-17, and 21 small ones from this review were opened on 2026-12-18. What each one waits for: [overview](overview.md#from-contributors).
 - **[#1175](https://github.com/scikit-hep/iminuit/pull/1175) is merged.** `UnbinnedNLL` fits with many points were 5–6 times slower than in 2022. The sum without the sort is as precise as before: [summation.md](summation.md).
 - **The start value that moves near a limit comes from Minuit2.** A fix is submitted there as [root-project/root#24707](https://github.com/root-project/root/pull/24707): [overview](overview.md#the-moved-start-value-1106-and-1260).
-- **9 of 14 issues can be closed soon**, most by merging something or with a short answer. Two were closed on 2026-12-18.
+- **9 of 15 issues can be closed soon**, most by merging something or with a short answer. Two were closed on 2026-12-18.
 - **The release is already automatic.** It starts when `main` is moved forward to `develop`; there is no button and no manual tag.
 - **The core is well tested**: of the mistakes put in on purpose, the tests noticed 79 % in Python and 85 % in C++. Plots, widgets, threads and the published wheels are the weak spots.
 
